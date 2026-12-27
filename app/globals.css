@@ -51,20 +51,40 @@ body {
 }
 
 .site-brand {
-  position: relative;
+  display: grid;
+  align-items: center;
   inline-size: 6.75rem;
-  block-size: 3rem;
+  min-block-size: 3.625rem;
+}
+
+.site-brand .brand-wordmark {
+  transform: translateY(0.475rem);
+  mix-blend-mode: multiply;
+}
+
+.brand-wordmark {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  /* Display the 600 × 280 region starting at (220, 420) in the original PNG. */
+  aspect-ratio: 600 / 280;
   overflow: hidden;
 }
 
-.site-brand img {
+.brand-wordmark img {
   position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: 50%;
-  inline-size: 11.1rem;
+  inset-block-start: -150%;
+  inset-inline-start: -36.6667%;
+  inline-size: 170.6667%;
   block-size: auto;
-  transform: translate(-50.5%, -54.5%);
-  mix-blend-mode: multiply;
+}
+
+.brand-wordmark[data-part='green'] {
+  clip-path: inset(0 40% 0 0);
+}
+
+.brand-wordmark[data-part='orange'] {
+  clip-path: inset(0 0 0 60%);
 }
 
 .site-nav-pages {
