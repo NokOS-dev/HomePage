@@ -1,0 +1,47 @@
+# NokOS 홈페이지
+
+NokOS MVP 공개에 맞춰 제품 소개와 출시 소식을 제공하기 위한 홈페이지 개발 저장소입니다.
+
+## 로컬 개발
+
+Node.js 버전은 [`.node-version`](.node-version)에 명시되어 있습니다. 의존성을 설치한 뒤 [localhost:3000](http://localhost:3000)을 엽니다.
+
+```sh
+npm ci
+npm run dev
+```
+
+```sh
+npm run lint
+npm run typecheck
+npm run build
+```
+
+`app/page.tsx`가 첫 화면이고 `app/layout.tsx`가 공통 레이아웃과 기본 메타데이터를 관리합니다. 로컬 실행에 필요한 환경 변수는 없습니다.
+
+## 이슈와 브랜치
+
+1. GitHub 이슈에 목표와 완료 조건을 작성합니다.
+2. `origin/develop`을 기준으로 이슈 번호가 들어간 브랜치를 만듭니다. 예를 들어 이슈 `#12`의 기능 작업은 `feature/12-mvp-intro`를 사용합니다.
+3. 작업 브랜치에서 커밋하고 `develop`을 대상으로 PR을 엽니다. PR 본문에 `Refs #12`와 검증 결과를 기록합니다. CI가 통과하면 `develop`에 병합합니다.
+4. 출시할 때 `develop` → `main` PR을 열고 `@HP657`의 승인을 받은 최신 변경을 merge commit으로 병합합니다. 승인자가 PR을 직접 승인할 수 있도록 다른 권한 있는 계정에서 릴리스 PR을 엽니다.
+
+Codex는 [AGENTS.md](AGENTS.md)의 저장소 지침을 따릅니다.
+
+## Herdr에서 Codex 실행
+
+저장소 루트에서 `herdr`를 실행합니다. 이미 Herdr 창에 있다면 프로젝트 터미널에서 아래 명령을 실행합니다. 예시는 이미 등록된 이슈 `#12`의 워크트리를 열고 그 안에서 Codex를 시작합니다.
+
+```sh
+git fetch origin
+herdr worktree create --cwd "$PWD" --base origin/develop \
+  --branch feature/12-mvp-intro --label 'NokOS #12' --focus
+```
+
+새 작업 공간에서 `codex`를 실행해 이슈 링크와 완료 조건을 전달합니다. CLI로 시작할 때는 아래처럼 현재 작업 공간의 셸 pane을 사용할 수 있습니다.
+
+```sh
+herdr agent start nokos-12 --kind codex --pane "$HERDR_PANE_ID"
+```
+
+서로 다른 이슈를 동시에 진행할 때는 각자 워크트리에서 설치와 검증을 실행합니다. 개발 서버를 여러 개 실행할 때는 `npm run dev -- --port 3001`처럼 포트를 나눕니다. [Herdr 자동화 문서](https://herdr.dev/tui/docs/agent-automation/)
