@@ -1,0 +1,64 @@
+name: Pull request
+
+on:
+  pull_request:
+    branches: [main, develop]
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  policy:
+    name: Branch policy
+    runs-on: ubuntu-latest
+    permissions:
+      issues: read
+    steps:
+      - name: Check target branch and issue reference
+        shell: bash
+        env:
+          BASE_BRANCH: ${{ github.base_ref }}
+          HEAD_BRANCH: ${{ github.head_ref }}
+          HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$BASE_BRANCH" == main ]]; then
+            if [[ "$HEAD_BRANCH" != develop || "$HEAD_REPOSITORY" != "$GITHUB_REPOSITORY" ]]; then
+              echo 'Release PRs must come from this repository’s develop branch.' >&2
+              exit 1
+            fi
+            exit 0
+          fi
+
+          if [[ ! "$HEAD_BRANCH" =~ ^(feature|fix|docs|chore)/([1-9][0-9]*)-[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
+            echo 'Use a branch such as feature/12-mvp-intro.' >&2
+            exit 1
+          fi
+
+          issue_number="${BASH_REMATCH[2]}"
+          if ! grep -Eq "^Refs #${issue_number}[[:space:]]*$" <<< "$PR_BODY"; then
+            echo "Add Refs #${issue_number} on its own line in the PR description." >&2
+            exit 1
+          fi
+          if [[ "$(gh api "repos/$GITHUB_REPOSITORY/issues/$issue_number" --jq 'has("pull_request")')" != false ]]; then
+            echo "Issue #${issue_number} must exist in $GITHUB_REPOSITORY." >&2
+            exit 1
+          fi
+
+  checks:
+    name: Site checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
