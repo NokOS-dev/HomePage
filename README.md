@@ -11,6 +11,8 @@ npm ci
 npm run dev
 ```
 
+macOS에서 파일 감시 오류가 발생하면 `WATCHPACK_POLLING=true npm run dev -- --webpack`으로 실행합니다.
+
 ```sh
 npm run lint
 npm run typecheck
