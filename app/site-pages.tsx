@@ -3,7 +3,7 @@ import { patchNotes, performanceMetrics } from './site-data';
 
 export function IntroPage({ locale, page }: { locale: Locale; page: 'home' | 'install' }) {
   return (
-    <main>
+    <main className="information-page">
       <PageHeading locale={locale} page={page} />
     </main>
   );
@@ -13,10 +13,10 @@ function PageHeading({ locale, page }: { locale: Locale; page: SitePage }) {
   const { heading, description } = siteContent[locale].pages[page];
 
   return (
-    <>
+    <div className="information-heading">
       <h1>{heading}</h1>
       <p>{description}</p>
-    </>
+    </div>
   );
 }
 

@@ -1,8 +1,8 @@
 import { pageMetadata } from '../site-content';
-import { IntroPage } from '../site-pages';
+import { HomePage } from '../home-page';
 
 export const metadata = pageMetadata('en', 'home');
 
 export default function Page() {
-  return <IntroPage locale="en" page="home" />;
+  return <HomePage locale="en" />;
 }

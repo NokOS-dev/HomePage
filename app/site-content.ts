@@ -17,6 +17,19 @@ export const siteContent = {
   ko: {
     language: '한국어',
     navigation: '주 메뉴',
+    home: {
+      status: 'MVP 개발 중',
+      title: 'NokOS,',
+      emphasis: '첫 공개를',
+      closing: '준비합니다.',
+      description: 'NokOS의 설치 안내, 버전별 변경 사항과 성능 측정 결과를 한곳에서 확인하세요.',
+      explore: 'NokOS 둘러보기',
+      exploreHeading: '프로젝트 둘러보기',
+      installStatus: '안내 준비 중',
+      releaseStatus: '공개 전',
+      performanceStatus: '측정 결과 공개',
+      openPage: '페이지 열기',
+    },
     pages: {
       home: {
         label: '메인',
@@ -50,6 +63,19 @@ export const siteContent = {
   en: {
     language: 'English',
     navigation: 'Main navigation',
+    home: {
+      status: 'MVP in development',
+      title: 'NokOS is',
+      emphasis: 'taking shape.',
+      closing: '',
+      description: 'Follow the NokOS project for installation guidance, release notes, and measured performance.',
+      explore: 'Explore NokOS',
+      exploreHeading: 'Explore the project',
+      installStatus: 'Guide in progress',
+      releaseStatus: 'Pre-release',
+      performanceStatus: 'Measurements available',
+      openPage: 'Open page',
+    },
     pages: {
       home: {
         label: 'Home',

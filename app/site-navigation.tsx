@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { type Locale, pageHref, siteContent, sitePages } from './site-content';
@@ -12,6 +13,9 @@ export function SiteNavigation({ locale }: { locale: Locale }) {
 
   return (
     <nav className="site-nav" aria-label={navigation}>
+      <Link className="site-brand" href={pageHref(locale, 'home')} aria-label="NokOS">
+        <Image src="/brand/nokos-logo.png" alt="" width={200} height={200} unoptimized />
+      </Link>
       <div className="site-nav-pages">
         {sitePages.map((page) => (
           <Link
@@ -29,6 +33,7 @@ export function SiteNavigation({ locale }: { locale: Locale }) {
         hrefLang={alternateLocale}
         lang={alternateLocale}
       >
+        <span aria-hidden="true">⇄</span>
         {siteContent[alternateLocale].language}
       </Link>
     </nav>
