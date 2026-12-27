@@ -1,0 +1,17 @@
+name: 작업 이슈
+description: 기능, 수정, 문서 또는 개발 환경의 변경을 제안합니다.
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: 목표
+      description: 어떤 문제를 해결하거나 어떤 결과를 만들지 적어 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 완료 조건
+      description: 작업을 완료했다고 판단할 수 있는 조건을 적어 주세요.
+    validations:
+      required: true
