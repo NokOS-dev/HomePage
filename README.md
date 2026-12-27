@@ -36,14 +36,15 @@ Codex는 [AGENTS.md](AGENTS.md)의 저장소 지침을 따릅니다.
 
 ```sh
 git fetch origin
-herdr worktree create --cwd "$PWD" --base origin/develop \
-  --branch feature/12-mvp-intro --label 'NokOS #12' --focus
+nokos_worktree=$(herdr worktree create --cwd "$PWD" --base origin/develop \
+  --branch feature/12-mvp-intro --label 'NokOS #12' --no-focus)
 ```
 
-새 작업 공간에서 `codex`를 실행해 이슈 링크와 완료 조건을 전달합니다. CLI로 시작할 때는 아래처럼 현재 작업 공간의 셸 pane을 사용할 수 있습니다.
+새 작업 공간을 열어 `codex`를 실행하고 이슈 링크와 완료 조건을 전달합니다. CLI로 시작하려면 워크트리를 만든 원래 제어 pane에서 `jq`로 새 pane의 ID를 읽어 Codex를 시작합니다.
 
 ```sh
-herdr agent start nokos-12 --kind codex --pane "$HERDR_PANE_ID"
+nokos_issue_pane=$(printf '%s\n' "$nokos_worktree" | jq -er '.result.root_pane.pane_id')
+herdr agent start nokos-12 --kind codex --pane "$nokos_issue_pane"
 ```
 
 서로 다른 이슈를 동시에 진행할 때는 각자 워크트리에서 설치와 검증을 실행합니다. 개발 서버를 여러 개 실행할 때는 `npm run dev -- --port 3001`처럼 포트를 나눕니다. [Herdr 자동화 문서](https://herdr.dev/tui/docs/agent-automation/)
