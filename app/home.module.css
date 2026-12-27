@@ -103,58 +103,113 @@
   border: 1px solid var(--line);
   border-radius: 1.5rem;
   background: var(--panel);
-  color: inherit;
-  font: inherit;
-  padding: 0;
-  cursor: pointer;
-  transition: border-color 160ms ease;
 }
 
-.logoStage:hover {
-  border-color: var(--green);
-}
-
-.logoMotion {
-  display: grid;
+.meltWordmark {
+  position: relative;
+  display: block;
   inline-size: 76%;
   max-inline-size: 28rem;
-  transform: translate(var(--logo-x, 0px), var(--logo-y, 0px));
-  transition: transform 280ms ease-out;
+  container-type: inline-size;
   mix-blend-mode: multiply;
 }
 
-.logoMotion > span {
-  grid-area: 1 / 1;
+.meltEffects {
+  position: absolute;
+  inset: 0;
+  color: #f07a3a;
+  pointer-events: none;
 }
 
-.logoOrange[data-animated='true'] {
-  animation: logo-bounce 480ms ease-out;
+.meltDrip {
+  --flow-length: 8.5cqw;
+  --fall-distance: 15.5cqw;
+  --melt-delay: 0ms;
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.meltDrip[data-drip='s-long'] {
+  --flow-length: 10cqw;
+  --fall-distance: 17cqw;
+  --melt-delay: 160ms;
+}
+
+.meltDrip[data-drip='s-short'] {
+  --flow-length: 6.5cqw;
+  --fall-distance: 14cqw;
+  --melt-delay: 320ms;
+}
+
+.meltDrip::before,
+.meltDrip::after {
+  position: absolute;
+  inset-block-start: 0;
+  background: currentColor;
+  opacity: 0;
+  content: '';
+}
+
+.meltDrip::before {
+  inset-inline-start: 0;
+  inline-size: 100%;
+  block-size: var(--flow-length);
+  clip-path: polygon(0 0, 100% 0, 92% 19%, 76% 43%, 69% 72%, 74% 87%, 66% 97%, 50% 100%, 34% 97%, 26% 87%, 31% 72%, 24% 43%, 8% 19%);
+  transform-origin: center top;
+  animation: melt-thread 1.5s ease-in-out var(--melt-delay);
+}
+
+.meltDrip::after {
+  inset-inline-start: 50%;
+  inline-size: 78%;
+  aspect-ratio: 0.8;
+  border-radius: 54% 54% 60% 60% / 70% 70% 44% 44%;
+  animation: melt-drop 1.5s ease-in var(--melt-delay);
 }
 
 .logoCue {
   position: absolute;
-  inset-inline-end: clamp(0.75rem, 3vw, 1.25rem);
+  inset-inline-start: clamp(0.75rem, 3vw, 1.25rem);
   inset-block-end: clamp(0.75rem, 3vw, 1.25rem);
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  min-block-size: 2.75rem;
+  border: 1px solid var(--line);
   border-radius: 2rem;
   background: var(--green-wash);
   color: var(--green);
-  padding: 0.4rem 0.7rem;
+  padding-inline: 0.85rem;
+  font-family: inherit;
   font-size: 0.8rem;
   font-weight: 700;
+  cursor: pointer;
 }
 
-@keyframes logo-bounce {
-  0%, 100% { transform: translateY(0); }
-  30% { transform: translateY(-0.65rem); }
-  64% { transform: translateY(0.25rem); }
+.logoCue:hover {
+  border-color: var(--green);
 }
 
-@keyframes logo-highlight {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.72; }
+@keyframes melt-thread {
+  0%, 100% { opacity: 0; transform: scale(0.9, 0); }
+  15% { opacity: 1; transform: scale(1, 0.22); }
+  45% { opacity: 1; transform: scale(0.95, 0.78); }
+  57% { opacity: 1; transform: scale(0.84, 1); }
+  74% { opacity: 1; transform: scale(0.9, 0.32); }
+  88% { opacity: 0; transform: scale(0.9, 0.12); }
+}
+
+@keyframes melt-drop {
+  0%, 29% { opacity: 0; transform: translate(-50%, calc(var(--flow-length) * 0.48)) scale(0.35); }
+  45% { opacity: 1; transform: translate(-50%, calc(var(--flow-length) * 0.73)) scale(0.72); }
+  57% { opacity: 1; transform: translate(-50%, calc(var(--flow-length) * 0.94)) scale(0.95); }
+  81% { opacity: 1; transform: translate(-50%, var(--fall-distance)) scale(0.86, 1.08); }
+  100% { opacity: 0; transform: translate(-50%, calc(var(--fall-distance) + 2cqw)) scale(0.64, 0.83); }
+}
+
+@keyframes melt-highlight {
+  0%, 100% { opacity: 0; }
+  45% { opacity: 0.8; }
 }
 
 .explore {
@@ -326,12 +381,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .logoMotion {
-    transform: none;
-  }
-
-  .logoMotion,
-  .logoStage,
   .primaryLink,
   .secondaryLink,
   .previewTab,
@@ -343,7 +392,15 @@
     animation: none;
   }
 
-  .logoOrange[data-animated='true'] {
-    animation: logo-highlight 300ms ease-out;
+  .meltDrip::before {
+    block-size: 0.35rem;
+    border-radius: 1rem;
+    clip-path: none;
+    box-shadow: 0 0 0.55rem #f07a3a;
+    animation: melt-highlight 400ms ease-out var(--melt-delay);
+  }
+
+  .meltDrip::after {
+    animation: none;
   }
 }
