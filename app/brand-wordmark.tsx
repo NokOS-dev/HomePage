@@ -1,11 +1,10 @@
 import Image from 'next/image';
-import { wordmarkCrop } from './brand-geometry';
+import { type WordmarkRegion, wordmarkCrop } from './brand-geometry';
 
 const sourceSize = 1024;
 
-export function BrandWordmark() {
-  const { left, top, width, height } = wordmarkCrop;
-
+export function BrandWordmark({ region = wordmarkCrop }: { region?: WordmarkRegion }) {
+  const { left, top, width, height } = region;
   return (
     <span className="brand-wordmark" style={{ aspectRatio: `${width} / ${height}` }} aria-hidden="true">
       <Image
