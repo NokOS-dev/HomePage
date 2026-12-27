@@ -30,7 +30,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             </Link>
           </div>
         </div>
-        <HeroLogo actionLabel={home.animateLogo} />
+        <HeroLogo />
       </section>
 
       <section id="explore" className={styles.explore} aria-labelledby="explore-heading">
