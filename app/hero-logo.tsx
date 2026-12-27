@@ -1,44 +1,38 @@
 'use client';
 
-import { type PointerEvent, useState } from 'react';
+import { useState } from 'react';
+import { logoDripAnchors, wordmarkCrop } from './brand-geometry';
 import { BrandWordmark } from './brand-wordmark';
 import styles from './home.module.css';
 
 export function HeroLogo({ actionLabel }: { actionLabel: string }) {
-  const [motionKey, setMotionKey] = useState(0);
-
-  function followPointer(event: PointerEvent<HTMLButtonElement>) {
-    if (event.pointerType !== 'mouse') return;
-
-    const { currentTarget, clientX, clientY } = event;
-    const { left, top, width, height } = currentTarget.getBoundingClientRect();
-    const x = (clientX - left) / width - 0.5;
-    const y = (clientY - top) / height - 0.5;
-
-    currentTarget.style.setProperty('--logo-x', `${x * 18}px`);
-    currentTarget.style.setProperty('--logo-y', `${y * 14}px`);
-  }
-
-  function resetPointer({ currentTarget }: PointerEvent<HTMLButtonElement>) {
-    currentTarget.style.removeProperty('--logo-x');
-    currentTarget.style.removeProperty('--logo-y');
-  }
+  const [meltRun, setMeltRun] = useState(0);
+  const { left, top, width, height } = wordmarkCrop;
 
   return (
-    <button
-      className={styles.logoStage}
-      type="button"
-      onClick={() => setMotionKey((key) => key + 1)}
-      onPointerMove={followPointer}
-      onPointerLeave={resetPointer}
-    >
-      <span className={styles.logoMotion} aria-hidden="true">
-        <BrandWordmark part="green" />
-        <span key={motionKey} className={styles.logoOrange} data-animated={motionKey > 0}>
-          <BrandWordmark part="orange" />
-        </span>
+    <div className={styles.logoStage}>
+      <span className={styles.meltWordmark} aria-hidden="true">
+        <BrandWordmark />
+        {meltRun > 0 && (
+          <span key={meltRun} className={styles.meltEffects}>
+            {logoDripAnchors.map((anchor) => (
+              <span
+                key={anchor.id}
+                className={styles.meltDrip}
+                data-drip={anchor.id}
+                style={{
+                  insetInlineStart: `${(anchor.x - left) / width * 100}%`,
+                  insetBlockStart: `${(anchor.y - top) / height * 100}%`,
+                  inlineSize: `${anchor.width / width * 100}%`,
+                }}
+              />
+            ))}
+          </span>
+        )}
       </span>
-      <span className={styles.logoCue}>{actionLabel} <span aria-hidden="true">↻</span></span>
-    </button>
+      <button className={styles.logoCue} type="button" onClick={() => setMeltRun((run) => run + 1)}>
+        {actionLabel} <span aria-hidden="true">↓</span>
+      </button>
+    </div>
   );
 }
