@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import './globals.css';
+import { SiteNavigation } from './site-navigation';
 
 export const metadata: Metadata = {
   title: 'NokOS',
@@ -10,7 +11,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ko">
-      <body>{children}</body>
+      <body>
+        <header className="site-header">
+          <SiteNavigation />
+        </header>
+        {children}
+      </body>
     </html>
   );
 }
