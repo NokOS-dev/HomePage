@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { HeroArt } from './hero-art';
+import { HeroLogo } from './hero-logo';
 import { HomeExplorer } from './home-explorer';
 import { type Locale, pageHref, siteContent } from './site-content';
 import { patchNotes, performanceMetrics } from './site-data';
@@ -30,7 +30,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             </Link>
           </div>
         </div>
-        <HeroArt />
+        <HeroLogo actionLabel={home.animateLogo} />
       </section>
 
       <section id="explore" className={styles.explore} aria-labelledby="explore-heading">
