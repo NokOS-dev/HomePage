@@ -8,9 +8,9 @@ NokOS MVP 공개에 맞춰 제품과 출시 정보를 제공하는 한국어 홈
 2. `git fetch origin` 후 `origin/develop`에서 `<type>/<issue-number>-<slug>` 브랜치를 만든다. 유형은 `feature`, `fix`, `docs`, `chore`를 사용한다.
 3. 변경을 검증한 뒤 파일당 한 커밋을 만든다. 커밋 메시지에 이슈 번호를 포함한다. 예: `docs: 개발 절차를 정리한다 (#12)`.
 4. 작업 브랜치를 push하고 `develop` 대상으로 PR을 연다. PR 본문에 `Refs #12` 형식으로 이슈를 연결하고 검증 결과를 기록한다. CI가 통과하면 `develop`에 병합한다.
-5. 릴리스는 같은 저장소의 `develop`에서 `main`으로 보내는 별도 PR이다. 릴리스 PR은 merge commit을 사용한다. `@HP657`이 해당 PR의 최신 변경을 승인한 뒤에만 병합한다. 승인 전에는 자동 병합을 켜지 않는다.
+5. 릴리스는 같은 저장소의 `develop`에서 `main`으로 보내는 별도 PR이다. `@HP657`이 릴리스 병합을 명시적으로 승인하고 CI가 통과하면 merge commit으로 병합한다.
 
-`main`과 `develop`에 직접 push하거나 force-push하지 않는다. GitHub에서 PR 작성자와 승인자는 별도 계정이어야 하므로 `@HP657`이 승인할 릴리스 PR은 다른 권한 있는 계정으로 연다.
+`main`과 `develop`에는 PR로 변경을 반영한다. `@HP657`은 릴리스 PR을 직접 열고 병합할 수 있다.
 
 ## 코드와 검증
 
