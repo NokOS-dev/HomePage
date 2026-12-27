@@ -1,7 +1,7 @@
 import Image from 'next/image';
-import { wordmarkCrop } from './brand-geometry';
 
 const sourceSize = 1024;
+const wordmarkCrop = { left: 220, top: 420, width: 600, height: 280 };
 
 export function BrandWordmark() {
   const { left, top, width, height } = wordmarkCrop;
