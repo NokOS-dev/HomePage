@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { HeroLogo } from './hero-logo';
 import { HomeExplorer } from './home-explorer';
 import { type Locale, pageHref, siteContent } from './site-content';
 import { patchNotes, performanceMetrics } from './site-data';
@@ -17,8 +16,10 @@ export function HomePage({ locale }: { locale: Locale }) {
           <span className={styles.heroStatus}>{home.status}</span>
           <h1>
             {home.title}{' '}
-            <strong>{home.emphasis}</strong>{' '}
-            {home.closing && <span>{home.closing}</span>}
+            <span>
+              <strong>{home.emphasis}</strong>
+              {home.closing && ` ${home.closing}`}
+            </span>
           </h1>
           <p>{home.description}</p>
           <div className={styles.heroActions}>
@@ -30,7 +31,6 @@ export function HomePage({ locale }: { locale: Locale }) {
             </Link>
           </div>
         </div>
-        <HeroLogo />
       </section>
 
       <section id="explore" className={styles.explore} aria-labelledby="explore-heading">
