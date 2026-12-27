@@ -93,30 +93,68 @@
   color: var(--orange-ink);
 }
 
-.art {
+.logoStage {
   position: relative;
-  isolation: isolate;
-  overflow: hidden;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  inline-size: 100%;
   aspect-ratio: 4 / 3;
-  border: 1px solid #244737;
+  border: 1px solid var(--line);
   border-radius: 1.5rem;
-  background: #082419;
-  box-shadow: 0 1.25rem 3rem #18382b22;
+  background: var(--panel);
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  cursor: pointer;
+  transition: border-color 160ms ease;
 }
 
-.art::after {
-  position: absolute;
-  inset: 0.55rem;
-  border: 1px solid #fff2;
-  border-radius: 1rem;
-  content: '';
-  pointer-events: none;
+.logoStage:hover {
+  border-color: var(--green);
 }
 
-.artImage {
-  object-fit: cover;
-  transform: translate(var(--shift-x, 0px), var(--shift-y, 0px)) scale(1.085);
+.logoMotion {
+  display: grid;
+  inline-size: 76%;
+  max-inline-size: 28rem;
+  transform: translate(var(--logo-x, 0px), var(--logo-y, 0px));
   transition: transform 280ms ease-out;
+  mix-blend-mode: multiply;
+}
+
+.logoMotion > span {
+  grid-area: 1 / 1;
+}
+
+.logoOrange[data-animated='true'] {
+  animation: logo-bounce 480ms ease-out;
+}
+
+.logoCue {
+  position: absolute;
+  inset-inline-end: clamp(0.75rem, 3vw, 1.25rem);
+  inset-block-end: clamp(0.75rem, 3vw, 1.25rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 2rem;
+  background: var(--green-wash);
+  color: var(--green);
+  padding: 0.4rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+@keyframes logo-bounce {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-0.65rem); }
+  64% { transform: translateY(0.25rem); }
+}
+
+@keyframes logo-highlight {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.72; }
 }
 
 .explore {
@@ -288,11 +326,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .artImage {
+  .logoMotion {
     transform: none;
   }
 
-  .artImage,
+  .logoMotion,
+  .logoStage,
   .primaryLink,
   .secondaryLink,
   .previewTab,
@@ -302,5 +341,9 @@
 
   .previewPanel {
     animation: none;
+  }
+
+  .logoOrange[data-animated='true'] {
+    animation: logo-highlight 300ms ease-out;
   }
 }
