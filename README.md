@@ -19,7 +19,13 @@ npm run typecheck
 npm run build
 ```
 
-`app/page.tsx`가 첫 화면이고 `app/layout.tsx`가 공통 레이아웃과 기본 메타데이터를 관리합니다. 로컬 실행에 필요한 환경 변수는 없습니다.
+로컬 실행에 필요한 환경 변수는 없습니다.
+
+## 페이지와 콘텐츠
+
+한국어 페이지는 `app/(ko)/`, 영어 페이지는 `app/en/`에 있습니다. 메뉴 이름과 각 언어의 문구는 [`app/site-content.ts`](app/site-content.ts)에서 관리합니다.
+
+[`app/site-data.ts`](app/site-data.ts)의 `patchNotes`에 버전, 공개일, 한국어·영어 변경 사항을 최신순으로 등록합니다. `performanceMetrics`에는 검증한 측정값을 각 항목에 명시된 단위로 입력합니다.
 
 ## 이슈와 브랜치
 
