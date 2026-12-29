@@ -204,9 +204,18 @@ p {
   font-variant-numeric: tabular-nums;
 }
 
+.hardware-support-section {
+  margin-block-start: 2.5rem;
+}
+
+.hardware-support-section h2 {
+  margin: 0 0 0.85rem;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  letter-spacing: -0.03em;
+}
+
 .hardware-support-table {
   inline-size: 100%;
-  margin-block-start: 2rem;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 1rem;
@@ -231,7 +240,7 @@ p {
   inline-size: 29%;
 }
 
-.hardware-support-table thead th:nth-child(2) {
+.hardware-support-table thead th:nth-child(2):not(:last-child) {
   inline-size: 24%;
 }
 
@@ -241,6 +250,15 @@ p {
 
 .hardware-support-table tbody tr:last-child > * {
   border-block-end: 0;
+}
+
+.hardware-reference {
+  margin-block-start: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.hardware-reference a {
+  color: var(--green);
 }
 
 @media (max-width: 44rem) {
