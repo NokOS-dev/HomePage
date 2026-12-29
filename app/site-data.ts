@@ -21,3 +21,19 @@ export const performanceMetrics: readonly PerformanceMetric[] = [
   { id: 'idleMemory', unit: 'MiB', value: null },
   { id: 'diskUsage', unit: 'GiB', value: null },
 ];
+
+type HardwareLabels = (typeof siteContent)['ko']['hardwareSupport'];
+type HardwareSupportEntry = { id: keyof HardwareLabels['devices'] } & (
+  | { status: 'unverified'; verifiedScope?: never }
+  | { status: Exclude<keyof HardwareLabels['statuses'], 'unverified'>; verifiedScope: Record<Locale, string> }
+);
+
+export const hardwareSupport: readonly HardwareSupportEntry[] = [
+  { id: 'processor', status: 'unverified' },
+  { id: 'boot', status: 'unverified' },
+  { id: 'storage', status: 'unverified' },
+  { id: 'graphics', status: 'unverified' },
+  { id: 'network', status: 'unverified' },
+  { id: 'audio', status: 'unverified' },
+  { id: 'input', status: 'unverified' },
+];
