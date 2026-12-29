@@ -1,5 +1,5 @@
 import { type Locale, type SitePage, siteContent } from './site-content';
-import { patchNotes, performanceMetrics } from './site-data';
+import { hardwareSupport, patchNotes, performanceMetrics } from './site-data';
 
 export function IntroPage({ locale, page }: { locale: Locale; page: 'home' | 'install' }) {
   return (
@@ -62,6 +62,35 @@ export function PerformancePage({ locale }: { locale: Locale }) {
           </div>
         ))}
       </dl>
+    </main>
+  );
+}
+
+export function HardwarePage({ locale }: { locale: Locale }) {
+  const content = siteContent[locale];
+  const { columns, statuses, devices } = content.hardwareSupport;
+
+  return (
+    <main className="information-page">
+      <PageHeading locale={locale} page="hardware" />
+      <table className="hardware-support-table" aria-label={content.pages.hardware.heading}>
+        <thead>
+          <tr>
+            <th scope="col">{columns.device}</th>
+            <th scope="col">{columns.status}</th>
+            <th scope="col">{columns.scope}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {hardwareSupport.map(({ id, status, verifiedScope }) => (
+            <tr key={id}>
+              <th scope="row">{devices[id].label}</th>
+              <td>{statuses[status]}</td>
+              <td>{verifiedScope?.[locale] ?? devices[id].scope}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </main>
   );
 }

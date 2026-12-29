@@ -5,6 +5,7 @@ export type Locale = 'ko' | 'en';
 export const pagePaths = {
   home: '/',
   install: '/install',
+  hardware: '/hardware',
   patchNotes: '/patch-notes',
   performance: '/performance',
 } as const;
@@ -41,6 +42,11 @@ export const siteContent = {
         heading: '설치',
         description: '설치 안내를 준비하고 있습니다.',
       },
+      hardware: {
+        label: '하드웨어 지원',
+        heading: '하드웨어 지원 범위',
+        description: 'NokOS에서 검증한 장치와 구성을 이곳에 공개합니다.',
+      },
       patchNotes: {
         label: '패치 노트',
         heading: '패치 노트',
@@ -58,6 +64,19 @@ export const siteContent = {
       bootTime: '부팅 시간',
       idleMemory: '유휴 메모리 사용량',
       diskUsage: '설치 직후 디스크 사용량',
+    },
+    hardwareSupport: {
+      columns: { device: '하드웨어', status: '지원 상태', scope: '검증 범위' },
+      statuses: { unverified: '미확인', supported: '지원', partial: '부분 지원', unsupported: '미지원' },
+      devices: {
+        processor: { label: '프로세서·메모리', scope: 'CPU 아키텍처와 최소 메모리 사양' },
+        boot: { label: '펌웨어·부팅', scope: '부팅 방식과 펌웨어 설정' },
+        storage: { label: '저장 장치', scope: '디스크 인식과 설치' },
+        graphics: { label: '그래픽·디스플레이', scope: '화면 출력과 해상도' },
+        network: { label: '네트워크', scope: '유선 연결과 Wi-Fi' },
+        audio: { label: '오디오', scope: '소리 출력과 마이크 입력' },
+        input: { label: '입력 장치', scope: '키보드, 마우스, 터치패드' },
+      },
     },
   },
   en: {
@@ -87,6 +106,11 @@ export const siteContent = {
         heading: 'Install',
         description: 'The installation guide is coming soon.',
       },
+      hardware: {
+        label: 'Hardware',
+        heading: 'Hardware support',
+        description: 'Devices and configurations verified with NokOS will be listed here.',
+      },
       patchNotes: {
         label: 'Patch notes',
         heading: 'Patch notes',
@@ -104,6 +128,19 @@ export const siteContent = {
       bootTime: 'Boot time',
       idleMemory: 'Idle memory usage',
       diskUsage: 'Disk usage after install',
+    },
+    hardwareSupport: {
+      columns: { device: 'Hardware', status: 'Status', scope: 'Test scope' },
+      statuses: { unverified: 'Unverified', supported: 'Supported', partial: 'Partial', unsupported: 'Unsupported' },
+      devices: {
+        processor: { label: 'CPU and memory', scope: 'CPU architecture and minimum memory requirements' },
+        boot: { label: 'Firmware and boot', scope: 'Boot modes and firmware settings' },
+        storage: { label: 'Storage', scope: 'Drive detection and installation' },
+        graphics: { label: 'Graphics and display', scope: 'Display output and resolutions' },
+        network: { label: 'Networking', scope: 'Wired networking and Wi-Fi' },
+        audio: { label: 'Audio', scope: 'Sound output and microphone input' },
+        input: { label: 'Input devices', scope: 'Keyboard, mouse, and touchpad' },
+      },
     },
   },
 } as const;
