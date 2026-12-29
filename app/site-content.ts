@@ -66,6 +66,24 @@ export const siteContent = {
       diskUsage: '설치 직후 디스크 사용량',
     },
     hardwareSupport: {
+      requirements: {
+        title: '최소·권장 사양',
+        columns: ['항목', '최소 사양', '권장 사양'],
+        unpublished: '미공개',
+        items: { processor: '프로세서', memory: '메모리', storage: '저장 공간', graphics: '그래픽' },
+      },
+      architectures: {
+        title: '아키텍처별 실행 환경',
+        columns: ['아키텍처', '실기기', '가상 머신 (VM)'],
+        statuses: { unverified: '미확인', qemuBootVerified: 'QEMU/KVM 부팅 검증' },
+      },
+      vmExample: {
+        title: '개발 VM 예시',
+        columns: ['항목', '예시 설정'],
+        items: { host: '호스트', hypervisor: '하이퍼바이저', firmware: '펌웨어', cpu: '가상 CPU', memory: '게스트 메모리', disk: '가상 디스크' },
+        guide: 'NokOS VM 실행 가이드',
+      },
+      devicesTitle: '장치별 검증 범위',
       columns: { device: '하드웨어', status: '지원 상태', scope: '검증 범위' },
       statuses: { unverified: '미확인', supported: '지원', partial: '부분 지원', unsupported: '미지원' },
       devices: {
@@ -130,6 +148,24 @@ export const siteContent = {
       diskUsage: 'Disk usage after install',
     },
     hardwareSupport: {
+      requirements: {
+        title: 'Minimum and recommended specs',
+        columns: ['Component', 'Minimum', 'Recommended'],
+        unpublished: 'Unpublished',
+        items: { processor: 'CPU', memory: 'Memory', storage: 'Storage space', graphics: 'Graphics' },
+      },
+      architectures: {
+        title: 'Environments by architecture',
+        columns: ['Architecture', 'Bare metal', 'Virtual machine (VM)'],
+        statuses: { unverified: 'Unverified', qemuBootVerified: 'Boot verified on QEMU/KVM' },
+      },
+      vmExample: {
+        title: 'Example development VM',
+        columns: ['Component', 'Example setting'],
+        items: { host: 'Host', hypervisor: 'Hypervisor', firmware: 'Firmware', cpu: 'Virtual CPU', memory: 'Guest memory', disk: 'Virtual disk' },
+        guide: 'NokOS VM guide',
+      },
+      devicesTitle: 'Device test scope',
       columns: { device: 'Hardware', status: 'Status', scope: 'Test scope' },
       statuses: { unverified: 'Unverified', supported: 'Supported', partial: 'Partial', unsupported: 'Unsupported' },
       devices: {
