@@ -3,7 +3,7 @@ import type { Locale, siteContent } from './site-content';
 type PatchNote = {
   pr: keyof (typeof siteContent)['ko']['notes'] & number;
   mergedAt: string;
-  version: string;
+  version: `v${number}.${number}` | `v${number}.${number}.${number}`;
 };
 
 type PerformanceMetric = {
@@ -13,21 +13,21 @@ type PerformanceMetric = {
   talos: number;
 };
 
-// Newest first. Use major.minor through Phase 8, then major.minor.patch from 1.0.0.
+// Newest first. Use v0.x through Phase 8, then v1.0.0 and later.
 export const patchNotes: readonly PatchNote[] = [
-  { pr: 203, mergedAt: '2026-12-30T05:01:32Z', version: '0.3' },
-  { pr: 196, mergedAt: '2026-12-29T21:07:15Z', version: '0.3' },
-  { pr: 112, mergedAt: '2026-12-20T11:56:34Z', version: '0.3' },
-  { pr: 89, mergedAt: '2026-12-16T11:13:02Z', version: '0.2' },
-  { pr: 84, mergedAt: '2026-12-16T10:23:42Z', version: '0.2' },
-  { pr: 83, mergedAt: '2026-12-16T07:48:15Z', version: '0.2' },
-  { pr: 79, mergedAt: '2026-12-14T05:38:18Z', version: '0.2' },
-  { pr: 72, mergedAt: '2026-12-13T20:18:04Z', version: '0.2' },
-  { pr: 58, mergedAt: '2026-12-11T05:37:29Z', version: '0.2' },
-  { pr: 41, mergedAt: '2026-12-06T15:45:26Z', version: '0.1' },
-  { pr: 39, mergedAt: '2026-12-06T14:01:54Z', version: '0.1' },
-  { pr: 29, mergedAt: '2026-12-03T08:07:32Z', version: '0.1' },
-  { pr: 25, mergedAt: '2026-12-03T07:28:13Z', version: '0.1' },
+  { pr: 203, mergedAt: '2026-12-30T05:01:32Z', version: 'v0.3' },
+  { pr: 196, mergedAt: '2026-12-29T21:07:15Z', version: 'v0.3' },
+  { pr: 112, mergedAt: '2026-12-20T11:56:34Z', version: 'v0.3' },
+  { pr: 89, mergedAt: '2026-12-16T11:13:02Z', version: 'v0.2' },
+  { pr: 84, mergedAt: '2026-12-16T10:23:42Z', version: 'v0.2' },
+  { pr: 83, mergedAt: '2026-12-16T07:48:15Z', version: 'v0.2' },
+  { pr: 79, mergedAt: '2026-12-14T05:38:18Z', version: 'v0.2' },
+  { pr: 72, mergedAt: '2026-12-13T20:18:04Z', version: 'v0.2' },
+  { pr: 58, mergedAt: '2026-12-11T05:37:29Z', version: 'v0.2' },
+  { pr: 41, mergedAt: '2026-12-06T15:45:26Z', version: 'v0.1' },
+  { pr: 39, mergedAt: '2026-12-06T14:01:54Z', version: 'v0.1' },
+  { pr: 29, mergedAt: '2026-12-03T08:07:32Z', version: 'v0.1' },
+  { pr: 25, mergedAt: '2026-12-03T07:28:13Z', version: 'v0.1' },
 ];
 
 export const mvpConformance = {
