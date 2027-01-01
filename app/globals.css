@@ -165,6 +165,11 @@ p {
 .note-list {
   --note-inset: clamp(1rem, 3vw, 2rem);
   overflow: hidden;
+  padding: 0 0 0.5rem;
+}
+
+.note-list ol {
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -178,7 +183,7 @@ p {
   grid-template-columns: 5rem 1fr auto auto;
   align-items: center;
   gap: 0.35rem 1.25rem;
-  padding: 1.35rem var(--note-inset);
+  padding: 1.15rem var(--note-inset) 1.15rem calc(var(--note-inset) + 0.75rem);
   color: var(--ink);
   font-weight: 600;
   line-height: 1.5;
@@ -202,11 +207,12 @@ p {
 .version-divider {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.65rem var(--note-inset);
+  gap: 0.85rem;
+  margin: 0;
+  padding: 1.35rem var(--note-inset) 0.15rem;
   color: var(--muted);
-  font-size: 0.85rem;
-  font-weight: 500;
+  font-size: 1rem;
+  font-weight: 650;
 }
 
 .version-divider::after {
