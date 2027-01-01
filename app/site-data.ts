@@ -1,15 +1,9 @@
 import type { Locale, siteContent } from './site-content';
 
-type NoteKey = keyof (typeof siteContent)['ko']['notes'];
 type PatchNote = {
-  slug: string;
+  pr: keyof (typeof siteContent)['ko']['notes'] & number;
+  mergedAt: string;
   version: string;
-  date: string;
-  summary: NoteKey;
-  sections: {
-    title: NoteKey;
-    changes: { text: NoteKey; pr: number }[];
-  }[];
 };
 
 type PerformanceMetric = {
@@ -19,54 +13,21 @@ type PerformanceMetric = {
   talos: number;
 };
 
-// Newest first. The MVP date marks validation, before the first tagged release.
+// Newest first. Use major.minor through Phase 8, then major.minor.patch from 1.0.0.
 export const patchNotes: readonly PatchNote[] = [
-  {
-    slug: 'v0.3',
-    version: 'v0.3 MVP',
-    date: '2026-12-30',
-    summary: 'summary',
-    sections: [
-      {
-        title: 'worker',
-        changes: [{ text: 'join', pr: 112 }],
-      },
-      {
-        title: 'runtime',
-        changes: [
-          { text: 'containers', pr: 58 },
-          { text: 'debug', pr: 84 },
-          { text: 'limits', pr: 72 },
-          { text: 'logs', pr: 83 },
-          { text: 'recovery', pr: 79 },
-        ],
-      },
-      {
-        title: 'system',
-        changes: [
-          { text: 'disk', pr: 41 },
-          { text: 'state', pr: 39 },
-          { text: 'network', pr: 29 },
-          { text: 'api', pr: 25 },
-        ],
-      },
-      {
-        title: 'fixes',
-        changes: [
-          { text: 'ports', pr: 196 },
-          { text: 'resize', pr: 196 },
-          { text: 'exec', pr: 196 },
-        ],
-      },
-      {
-        title: 'tests',
-        changes: [
-          { text: 'apps', pr: 89 },
-          { text: 'conformance', pr: 196 },
-        ],
-      },
-    ],
-  },
+  { pr: 203, mergedAt: '2026-12-30T05:01:32Z', version: '0.3' },
+  { pr: 196, mergedAt: '2026-12-29T21:07:15Z', version: '0.3' },
+  { pr: 112, mergedAt: '2026-12-20T11:56:34Z', version: '0.3' },
+  { pr: 89, mergedAt: '2026-12-16T11:13:02Z', version: '0.2' },
+  { pr: 84, mergedAt: '2026-12-16T10:23:42Z', version: '0.2' },
+  { pr: 83, mergedAt: '2026-12-16T07:48:15Z', version: '0.2' },
+  { pr: 79, mergedAt: '2026-12-14T05:38:18Z', version: '0.2' },
+  { pr: 72, mergedAt: '2026-12-13T20:18:04Z', version: '0.2' },
+  { pr: 58, mergedAt: '2026-12-11T05:37:29Z', version: '0.2' },
+  { pr: 41, mergedAt: '2026-12-06T15:45:26Z', version: '0.1' },
+  { pr: 39, mergedAt: '2026-12-06T14:01:54Z', version: '0.1' },
+  { pr: 29, mergedAt: '2026-12-03T08:07:32Z', version: '0.1' },
+  { pr: 25, mergedAt: '2026-12-03T07:28:13Z', version: '0.1' },
 ];
 
 export const mvpConformance = {

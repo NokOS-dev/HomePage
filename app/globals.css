@@ -163,6 +163,7 @@ p {
 }
 
 .note-list {
+  overflow: hidden;
   padding: 0;
   list-style: none;
 }
@@ -173,33 +174,69 @@ p {
 
 .note-list a {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: 5rem 1fr auto auto;
   align-items: center;
-  gap: 0.5rem 1.5rem;
-  padding: clamp(1.25rem, 3vw, 2rem);
+  gap: 0.35rem 1.25rem;
+  padding: 1.35rem clamp(1rem, 3vw, 2rem);
   color: var(--ink);
+  font-weight: 600;
+  line-height: 1.5;
   text-decoration: none;
 }
 
-.note-list h2 {
-  margin: 0 0 0.35rem;
+.note-list strong {
   color: var(--green);
+  font-size: 0.9rem;
 }
 
-.note-list a:hover h2 {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+.note-list a:hover {
+  background: var(--green-wash);
 }
 
-.note-list span {
+.note-list a span:last-child {
   color: var(--orange-ink);
-  font-size: 1.5rem;
+  font-size: 1.3rem;
+}
+
+.version-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block: 0.65rem;
+  background: var(--green-wash);
+  color: var(--green);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.version-divider::before,
+.version-divider::after {
+  content: '';
+  flex: 1;
+  border-block-start: 1px solid currentColor;
 }
 
 .note-list time,
-.note-detail time {
+.note-detail time,
+.note-detail article > span {
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+@media (max-width: 40rem) {
+  .note-list a {
+    grid-template-columns: auto 1fr auto;
+    column-gap: 0.75rem;
+  }
+
+  .note-list a span:first-of-type {
+    grid-area: 2 / 1 / 3 / 3;
+  }
+
+  .note-list a span:last-child {
+    grid-area: 1 / 3 / 3;
+  }
 }
 
 .note-detail {
@@ -214,27 +251,16 @@ p {
 
 .note-detail h1 {
   margin-block: 2rem 0.75rem;
-  font-size: clamp(2.5rem, 6vw, 4rem);
-}
-
-.note-detail article > p {
-  margin-block-start: 1rem;
-  font-size: 1.15rem;
-}
-
-.note-detail section {
-  margin-block-start: 2rem;
-  padding-block-start: 1.5rem;
-  border-block-start: 1px solid var(--line);
-}
-
-.note-detail h2 {
-  margin: 0;
-  color: var(--green);
-  font-size: 1.35rem;
+  font-size: clamp(1.85rem, 4vw, 3rem);
+  line-height: 1.25;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .note-detail ul {
+  margin-block-start: 2rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--line);
   padding-inline-start: 1.25rem;
   line-height: 1.75;
   overflow-wrap: anywhere;
@@ -248,19 +274,8 @@ p {
   margin-block-start: 0.85rem;
 }
 
-.note-detail li a {
-  font-size: 0.9rem;
-  white-space: nowrap;
-}
-
-@media (max-width: 40rem) {
-  .note-list a {
-    grid-template-columns: 1fr auto;
-  }
-
-  .note-list span {
-    grid-area: 1 / 2 / 3;
-  }
+.note-list a:focus-visible {
+  outline-offset: -3px;
 }
 
 .install-steps {

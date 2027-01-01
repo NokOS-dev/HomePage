@@ -1,12 +1,11 @@
 import Link from 'next/link';
 import { HomeExplorer } from './home-explorer';
 import { type Locale, pageHref, siteContent } from './site-content';
-import { mvpConformance, patchNotes } from './site-data';
+import { mvpConformance } from './site-data';
 import styles from './home.module.css';
 
 export function HomePage({ locale }: { locale: Locale }) {
   const { home, pages } = siteContent[locale];
-  const latestNote = patchNotes[0];
   const { kubernetes, passed, total, source } = mvpConformance;
 
   return (
@@ -53,8 +52,8 @@ export function HomePage({ locale }: { locale: Locale }) {
             {
               page: 'patchNotes',
               label: pages.patchNotes.label,
-              description: siteContent[locale].notes[latestNote.summary],
-              status: latestNote.version,
+              description: pages.patchNotes.description,
+              status: home.notesStatus,
             },
             {
               page: 'performance',

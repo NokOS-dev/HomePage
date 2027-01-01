@@ -52,22 +52,25 @@ function PageHeading({ locale, page }: { locale: Locale; page: SitePage }) {
 
 export function PatchNotesPage({ locale }: { locale: Locale }) {
   const { notes } = siteContent[locale];
-  const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' });
+  const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'Asia/Seoul' });
 
   return (
     <main className="information-page">
       <PageHeading locale={locale} page="patchNotes" />
       <ol className="content-panel note-list">
-        {patchNotes.map(({ slug, version, date, summary }) => (
-          <li key={slug}>
-            <Link href={`${pageHref(locale, 'patchNotes')}/${slug}`}>
-              <div>
-                <h2>{version}</h2>
-                <p>{notes[summary]}</p>
-              </div>
-              <time dateTime={date}>{dateFormat.format(new Date(date))}</time>
+        {patchNotes.map(({ pr, mergedAt, version }, index) => (
+          <li key={pr}>
+            <Link href={`${pageHref(locale, 'patchNotes')}/pr-${pr}`}>
+              <strong>PR #{pr}</strong>
+              <span>{notes[pr].title}</span>
+              <time dateTime={mergedAt}>{dateFormat.format(new Date(mergedAt))}</time>
               <span aria-hidden="true">→</span>
             </Link>
+            {version !== patchNotes[index + 1]?.version && (
+              <div className="version-divider">
+                <span aria-hidden="true">↑</span> {notes.included} {version}
+              </div>
+            )}
           </li>
         ))}
       </ol>
