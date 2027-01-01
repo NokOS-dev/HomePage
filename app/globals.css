@@ -158,30 +158,8 @@ p {
   background: var(--panel);
 }
 
-.information-page > .content-panel,
-.patch-notes {
+.information-page > .content-panel {
   margin-block: 2rem 0;
-}
-
-.patch-notes {
-  display: grid;
-  gap: 1rem;
-  padding: 0;
-  list-style: none;
-}
-
-.patch-notes h2 {
-  margin-block: 0 0.25rem;
-}
-
-.patch-notes time {
-  color: var(--muted);
-}
-
-.patch-notes ul {
-  margin-block-end: 0;
-  padding-inline-start: 1.25rem;
-  line-height: 1.6;
 }
 
 .mvp-history {
@@ -207,41 +185,97 @@ p {
   font-size: 0.9rem;
 }
 
-.mvp-history details {
+.note-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.note-list li + li,
+.mvp-history .note-list {
   border-block-start: 1px solid var(--line);
 }
 
-.mvp-history summary {
-  padding-block: 1.2rem;
-  cursor: pointer;
+.note-list a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(0.75rem, 3vw, 2rem);
+  padding-block: 1.25rem;
+  color: var(--ink);
   font-weight: 700;
-  line-height: 1.6;
+  word-break: keep-all;
+  text-decoration: none;
+}
+
+.note-list.content-panel a {
+  padding-inline: 1.25rem;
+}
+
+.note-list a::after {
+  content: '→';
+  color: var(--orange-ink);
+  font-size: 1.25rem;
+}
+
+.note-list a:hover,
+.note-list span,
+.note-list time,
+.note-detail a {
+  color: var(--green);
+}
+
+.note-list span,
+.note-list time {
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.note-detail {
+  max-inline-size: 56rem;
+}
+
+.note-detail a {
+  font-weight: 650;
+  text-underline-offset: 0.25em;
+}
+
+.note-detail article > p {
+  margin-block: 2.5rem 0.6rem;
+  color: var(--orange-ink);
+  font-weight: 700;
+}
+
+.note-detail h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.2;
   word-break: keep-all;
 }
 
-.mvp-history summary::marker {
-  color: var(--orange-ink);
+.note-detail ul {
+  margin-block-start: 2rem;
+  padding: 0;
+  list-style: none;
 }
 
-.mvp-history summary span {
-  margin-inline: 0.4rem 1rem;
-  color: var(--green);
+.note-detail li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1.25rem;
+  border-block-start: 1px solid var(--line);
+  line-height: 1.7;
+}
+
+.note-detail li a {
   white-space: nowrap;
 }
 
-.mvp-history ul {
-  display: grid;
-  gap: 0.65rem;
-  margin-block: 0 1.35rem;
-  padding-inline-start: 1.5rem;
-  color: var(--muted);
-  line-height: 1.65;
-}
-
-.mvp-history a {
-  color: var(--green);
-  white-space: nowrap;
-  text-underline-offset: 0.2em;
+@media (max-width: 36rem) {
+  .note-detail li {
+    flex-direction: column;
+  }
 }
 
 .install-steps {
