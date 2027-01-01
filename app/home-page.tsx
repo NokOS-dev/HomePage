@@ -1,13 +1,12 @@
 import Link from 'next/link';
 import { HomeExplorer } from './home-explorer';
 import { type Locale, pageHref, siteContent } from './site-content';
-import { patchNotes, performanceMetrics } from './site-data';
+import { mvpConformance } from './site-data';
 import styles from './home.module.css';
 
 export function HomePage({ locale }: { locale: Locale }) {
-  const { home, pages, noPatchNotes, measurementPending } = siteContent[locale];
-  const latestRelease = patchNotes[0];
-  const hasMeasurements = performanceMetrics.some(({ value }) => value !== null);
+  const { home, pages } = siteContent[locale];
+  const { kubernetes, passed, total, source } = mvpConformance;
 
   return (
     <main className={styles.home}>
@@ -22,6 +21,10 @@ export function HomePage({ locale }: { locale: Locale }) {
             </span>
           </h1>
           <p>{home.description}</p>
+          <p className={styles.heroEvidence}>
+            <a href={source}>Kubernetes {kubernetes} {home.conformance} {passed}/{total} {home.conformanceResult}</a>
+            <span> · {home.conformanceScope}</span>
+          </p>
           <div className={styles.heroActions}>
             <a className={styles.primaryLink} href="#explore">
               {home.explore}<span aria-hidden="true">↓</span>
@@ -49,14 +52,14 @@ export function HomePage({ locale }: { locale: Locale }) {
             {
               page: 'patchNotes',
               label: pages.patchNotes.label,
-              description: latestRelease ? pages.patchNotes.description : noPatchNotes,
-              status: latestRelease?.version ?? home.releaseStatus,
+              description: pages.patchNotes.description,
+              status: home.notesStatus,
             },
             {
               page: 'performance',
               label: pages.performance.label,
               description: pages.performance.description,
-              status: hasMeasurements ? home.performanceStatus : measurementPending,
+              status: home.performanceStatus,
             },
           ]}
         />
