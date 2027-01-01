@@ -16,6 +16,39 @@ type PerformanceMetric = {
 // List released versions from newest to oldest. Dates use YYYY-MM-DD.
 export const patchNotes: readonly PatchNote[] = [];
 
+export const mvpHistory = {
+  version: 'v0.3 MVP',
+  completedOn: '2026-12-30',
+  phases: [
+    {
+      number: 3,
+      title: 'worker',
+      changes: [
+        { text: 'join', pr: 112 },
+        { text: 'tests', pr: 196 },
+      ],
+    },
+    {
+      number: 2,
+      title: 'runtime',
+      changes: [
+        { text: 'containers', pr: 58 },
+        { text: 'limits', pr: 72 },
+        { text: 'recovery', pr: 79 },
+      ],
+    },
+    {
+      number: 1,
+      title: 'system',
+      changes: [
+        { text: 'disk', pr: 41 },
+        { text: 'state', pr: 39 },
+        { text: 'api', pr: 25 },
+      ],
+    },
+  ],
+} as const;
+
 export const mvpConformance = {
   kubernetes: 'v1.37.4',
   passed: 462,
