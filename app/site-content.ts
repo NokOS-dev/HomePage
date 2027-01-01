@@ -30,6 +30,7 @@ export const siteContent = {
       explore: '둘러보기',
       exploreHeading: '프로젝트 둘러보기',
       installStatus: 'VM 실행 가이드',
+      notesStatus: '주제별 변경 사항',
       performanceStatus: '예비 측정 결과',
       openPage: '페이지 열기',
     },
@@ -52,7 +53,7 @@ export const siteContent = {
       patchNotes: {
         label: '패치 노트',
         heading: '패치 노트',
-        description: '버전별 새 기능과 수정 사항, 검증 결과를 확인하세요.',
+        description: '새 기능과 수정 사항, 검증 결과를 주제별로 확인하세요.',
       },
       performance: {
         label: '성능 지표',
@@ -62,7 +63,13 @@ export const siteContent = {
     },
     notes: {
       back: '패치 노트 목록',
-      summary: '쿠버네티스 워커 합류, 내장 컨테이너 런타임, 노드 관리 API를 지원합니다.',
+      workerSummary: '클러스터 합류와 Pod 네트워크 설정',
+      registration: '설정 드라이브에 고유한 호스트 이름과 클러스터 API 주소, CA 인증서, 부트스트랩 토큰, DNS 정보를 지정합니다. 부팅 후 kubectl get nodes로 워커의 Ready 상태를 확인할 수 있습니다.',
+      runtimeSummary: '컨테이너 실행, 리소스 제한, 로그 관리와 nokd 재시작 후 복구',
+      systemSummary: 'UEFI 부팅, 디스크 확장, 네트워크 설정과 관리 API',
+      fixesSummary: 'HostPort 전달, 리소스 변경 후 상태 표시와 WebSocket 명령 실행',
+      testsSummary: '애플리케이션 실행 시험과 Kubernetes 적합성 테스트 462건',
+      checked: 'MVP 검증일',
       worker: '쿠버네티스 워커',
       join: '설정 드라이브에 클러스터 정보를 넣고 부팅하면 kubelet이 내장 CRI 서버에 연결해 노드를 등록합니다. Flannel로 Pod 간 네트워크를 구성합니다.',
       runtime: '컨테이너 실행과 복구',
@@ -153,6 +160,7 @@ export const siteContent = {
       explore: 'Explore',
       exploreHeading: 'Explore the project',
       installStatus: 'VM setup guide',
+      notesStatus: 'Changes by topic',
       performanceStatus: 'Preliminary results',
       openPage: 'Open page',
     },
@@ -175,7 +183,7 @@ export const siteContent = {
       patchNotes: {
         label: 'Patch notes',
         heading: 'Patch notes',
-        description: 'Browse new features, fixes and test results by version.',
+        description: 'Browse new features, fixes and test results by topic.',
       },
       performance: {
         label: 'Performance',
@@ -185,7 +193,13 @@ export const siteContent = {
     },
     notes: {
       back: 'Back to patch notes',
-      summary: 'Join a Kubernetes cluster as a worker, run containers with the built-in runtime and manage nodes through the API.',
+      workerSummary: 'Joining a cluster and setting up Pod networking',
+      registration: 'Set a unique hostname, cluster API address, CA certificate, bootstrap token and DNS settings on the configuration drive. After boot, use kubectl get nodes to check that the worker is Ready.',
+      runtimeSummary: 'Running containers, setting limits, rotating logs and recovering after a nokd restart',
+      systemSummary: 'UEFI boot, disk expansion, network configuration and the management API',
+      fixesSummary: 'HostPort forwarding, status after resource changes and WebSocket command execution',
+      testsSummary: 'Application tests and 462 Kubernetes conformance checks',
+      checked: 'MVP validated',
       worker: 'Kubernetes workers',
       join: 'When the configuration drive includes cluster settings, kubelet connects to the built-in CRI server and registers the node at boot. Flannel provides Pod networking.',
       runtime: 'Container runtime and recovery',
