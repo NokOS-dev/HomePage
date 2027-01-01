@@ -7,7 +7,6 @@ import {
   hardwareSupport,
   hardwareVmExample,
   hardwareVmGuide,
-  mvpHistory,
   mvpInstallGuides,
   patchNotes,
   performanceBenchmark,
@@ -52,45 +51,26 @@ function PageHeading({ locale, page }: { locale: Locale; page: SitePage }) {
 }
 
 export function PatchNotesPage({ locale }: { locale: Locale }) {
-  const { history } = siteContent[locale];
+  const { notes } = siteContent[locale];
   const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' });
 
   return (
     <main className="information-page">
       <PageHeading locale={locale} page="patchNotes" />
-      {patchNotes.length > 0 && (
-        <ol className="content-panel note-list">
-          {patchNotes.map(({ version, releasedOn }) => (
-            <li key={version}>
-              <Link href={`${pageHref(locale, 'patchNotes')}/${version}`}>
-                <time dateTime={releasedOn}>{dateFormat.format(new Date(releasedOn))}</time>
-                {version}
-              </Link>
-            </li>
-          ))}
-        </ol>
-      )}
-      <section className="information-section" aria-labelledby="history-heading">
-        <h2 id="history-heading">{history.title}</h2>
-        <div className="content-panel mvp-history">
-          <header>
-            <h3>{mvpHistory.version}</h3>
-            <time dateTime={mvpHistory.completedOn}>
-              {history.completed} · {dateFormat.format(new Date(mvpHistory.completedOn))}
-            </time>
-          </header>
-          <ol className="note-list">
-            {mvpHistory.phases.map(({ number, title }) => (
-              <li key={number}>
-                <Link href={`${pageHref(locale, 'patchNotes')}/phase-${number}`}>
-                  <span>Phase {number}</span>
-                  {history[title]}
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <ol className="content-panel note-list">
+        {patchNotes.map(({ slug, version, date, summary }) => (
+          <li key={slug}>
+            <Link href={`${pageHref(locale, 'patchNotes')}/${slug}`}>
+              <div>
+                <h2>{version}</h2>
+                <p>{notes[summary]}</p>
+              </div>
+              <time dateTime={date}>{dateFormat.format(new Date(date))}</time>
+              <span aria-hidden="true">→</span>
+            </Link>
+          </li>
+        ))}
+      </ol>
     </main>
   );
 }
