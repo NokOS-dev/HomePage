@@ -1,9 +1,15 @@
 import type { Locale, siteContent } from './site-content';
 
+type NoteKey = keyof (typeof siteContent)['ko']['notes'];
 type PatchNote = {
+  slug: string;
   version: string;
-  releasedOn: string;
-  changes: Record<Locale, readonly string[]>;
+  date: string;
+  summary: NoteKey;
+  sections: {
+    title: NoteKey;
+    changes: { text: NoteKey; pr: number }[];
+  }[];
 };
 
 type PerformanceMetric = {
@@ -13,41 +19,55 @@ type PerformanceMetric = {
   talos: number;
 };
 
-// List released versions from newest to oldest. Dates use YYYY-MM-DD.
-export const patchNotes: readonly PatchNote[] = [];
-
-export const mvpHistory = {
-  version: 'v0.3 MVP',
-  completedOn: '2026-12-30',
-  phases: [
-    {
-      number: 3,
-      title: 'worker',
-      changes: [
-        { text: 'join', pr: 112 },
-        { text: 'tests', pr: 196 },
-      ],
-    },
-    {
-      number: 2,
-      title: 'runtime',
-      changes: [
-        { text: 'containers', pr: 58 },
-        { text: 'limits', pr: 72 },
-        { text: 'recovery', pr: 79 },
-      ],
-    },
-    {
-      number: 1,
-      title: 'system',
-      changes: [
-        { text: 'disk', pr: 41 },
-        { text: 'state', pr: 39 },
-        { text: 'api', pr: 25 },
-      ],
-    },
-  ],
-} as const;
+// Newest first. The MVP date marks validation, before the first tagged release.
+export const patchNotes: readonly PatchNote[] = [
+  {
+    slug: 'v0.3',
+    version: 'v0.3 MVP',
+    date: '2026-12-30',
+    summary: 'summary',
+    sections: [
+      {
+        title: 'worker',
+        changes: [{ text: 'join', pr: 112 }],
+      },
+      {
+        title: 'runtime',
+        changes: [
+          { text: 'containers', pr: 58 },
+          { text: 'debug', pr: 84 },
+          { text: 'limits', pr: 72 },
+          { text: 'logs', pr: 83 },
+          { text: 'recovery', pr: 79 },
+        ],
+      },
+      {
+        title: 'system',
+        changes: [
+          { text: 'disk', pr: 41 },
+          { text: 'state', pr: 39 },
+          { text: 'network', pr: 29 },
+          { text: 'api', pr: 25 },
+        ],
+      },
+      {
+        title: 'fixes',
+        changes: [
+          { text: 'ports', pr: 196 },
+          { text: 'resize', pr: 196 },
+          { text: 'exec', pr: 196 },
+        ],
+      },
+      {
+        title: 'tests',
+        changes: [
+          { text: 'apps', pr: 89 },
+          { text: 'conformance', pr: 196 },
+        ],
+      },
+    ],
+  },
+];
 
 export const mvpConformance = {
   kubernetes: 'v1.37.4',
