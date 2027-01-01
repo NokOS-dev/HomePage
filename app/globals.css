@@ -184,6 +184,66 @@ p {
   line-height: 1.6;
 }
 
+.mvp-history {
+  padding-block-end: 0.35rem;
+}
+
+.mvp-history header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  margin-block-end: 1.25rem;
+}
+
+.mvp-history h3 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.mvp-history time {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.mvp-history details {
+  border-block-start: 1px solid var(--line);
+}
+
+.mvp-history summary {
+  padding-block: 1.2rem;
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+.mvp-history summary::marker {
+  color: var(--orange-ink);
+}
+
+.mvp-history summary span {
+  margin-inline: 0.4rem 1rem;
+  color: var(--green);
+  white-space: nowrap;
+}
+
+.mvp-history ul {
+  display: grid;
+  gap: 0.65rem;
+  margin-block: 0 1.35rem;
+  padding-inline-start: 1.5rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.mvp-history a {
+  color: var(--green);
+  white-space: nowrap;
+  text-underline-offset: 0.2em;
+}
+
 .install-steps {
   display: grid;
   gap: 1.25rem;

@@ -7,6 +7,7 @@ import {
   hardwareSupport,
   hardwareVmExample,
   hardwareVmGuide,
+  mvpHistory,
   mvpInstallGuides,
   patchNotes,
   performanceBenchmark,
@@ -51,14 +52,13 @@ function PageHeading({ locale, page }: { locale: Locale; page: SitePage }) {
 }
 
 export function PatchNotesPage({ locale }: { locale: Locale }) {
+  const { history } = siteContent[locale];
   const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' });
 
   return (
     <main className="information-page">
       <PageHeading locale={locale} page="patchNotes" />
-      {patchNotes.length === 0 ? (
-        <p className="content-panel">{siteContent[locale].noPatchNotes}</p>
-      ) : (
+      {patchNotes.length > 0 && (
         <ol className="patch-notes">
           {patchNotes.map(({ version, releasedOn, changes }) => (
             <li key={version} className="content-panel">
@@ -73,6 +73,33 @@ export function PatchNotesPage({ locale }: { locale: Locale }) {
           ))}
         </ol>
       )}
+      <section className="information-section" aria-labelledby="history-heading">
+        <h2 id="history-heading">{history.title}</h2>
+        <div className="content-panel mvp-history">
+          <header>
+            <h3>{mvpHistory.version}</h3>
+            <time dateTime={mvpHistory.completedOn}>
+              {history.completed} · {dateFormat.format(new Date(mvpHistory.completedOn))}
+            </time>
+          </header>
+          {mvpHistory.phases.map(({ number, title, changes }) => (
+            <details key={number} open={number === 3}>
+              <summary>
+                <span>Phase {number}</span>
+                {history[title]}
+              </summary>
+              <ul>
+                {changes.map(({ text, pr }) => (
+                  <li key={pr}>
+                    {history[text]}{' '}
+                    <a href={`https://github.com/NokOS-dev/NokOS/pull/${pr}`}>PR #{pr}</a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </div>
+      </section>
     </main>
   );
 }
