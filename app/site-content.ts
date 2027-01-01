@@ -62,6 +62,7 @@ export const siteContent = {
     },
     history: {
       title: '개발 이력',
+      back: '목록으로',
       completed: '검증 완료',
       worker: '쿠버네티스 워커',
       join: 'NokOS 워커를 클러스터에 연결하고 Flannel로 Pod 네트워크를 구성했습니다.',
@@ -176,6 +177,7 @@ export const siteContent = {
     },
     history: {
       title: 'Development history',
+      back: 'Back to patch notes',
       completed: 'Validation completed',
       worker: 'Kubernetes workers',
       join: 'NokOS workers joined a cluster with Flannel providing Pod networking.',
