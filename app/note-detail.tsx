@@ -1,29 +1,30 @@
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { type Locale, pageHref, siteContent } from './site-content';
-import { patchNotes } from './site-data';
+import { mvpValidatedOn, patchNotes } from './site-data';
 
 export function noteParams() {
-  return patchNotes.map(({ slug }) => ({ slug }));
+  return [...patchNotes.map(({ slug }) => ({ slug })), { slug: 'v0.3' }];
 }
 
-function getNote(slug: string) {
+function getNote(locale: Locale, slug: string) {
+  if (slug === 'v0.3') redirect(pageHref(locale, 'patchNotes'));
   const note = patchNotes.find((entry) => entry.slug === slug);
   if (!note) notFound();
   return note;
 }
 
 export function noteMetadata(locale: Locale, slug: string) {
-  const note = getNote(slug);
+  const note = getNote(locale, slug);
   const { notes, pages } = siteContent[locale];
   return {
-    title: `${note.version} | ${pages.patchNotes.label} | NokOS`,
+    title: `${notes[note.title]} | ${pages.patchNotes.label} | NokOS`,
     description: notes[note.summary],
   };
 }
 
 export function NoteDetail({ locale, slug }: { locale: Locale; slug: string }) {
-  const note = getNote(slug);
+  const note = getNote(locale, slug);
   const { notes } = siteContent[locale];
   const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' });
 
@@ -33,22 +34,16 @@ export function NoteDetail({ locale, slug }: { locale: Locale; slug: string }) {
         <span aria-hidden="true">← </span>{notes.back}
       </Link>
       <article>
-        <h1>{note.version}</h1>
-        <time dateTime={note.date}>{dateFormat.format(new Date(note.date))}</time>
-        <p>{notes[note.summary]}</p>
-        {note.sections.map(({ title, changes }) => (
-          <section key={title}>
-            <h2>{notes[title]}</h2>
-            <ul>
-              {changes.map(({ text, pr }) => (
-                <li key={text}>
-                  {notes[text]}{' '}
-                  <a href={`https://github.com/NokOS-dev/NokOS/pull/${pr}`}>PR #{pr}</a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+        <h1>{notes[note.title]}</h1>
+        <time dateTime={mvpValidatedOn}>{notes.checked} · {dateFormat.format(new Date(mvpValidatedOn))}</time>
+        <ul>
+          {note.changes.map(({ text, pr }) => (
+            <li key={text}>
+              {notes[text]}{' '}
+              <a href={`https://github.com/NokOS-dev/NokOS/pull/${pr}`}>PR #{pr}</a>
+            </li>
+          ))}
+        </ul>
       </article>
     </main>
   );
