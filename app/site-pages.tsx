@@ -52,20 +52,18 @@ function PageHeading({ locale, page }: { locale: Locale; page: SitePage }) {
 
 export function PatchNotesPage({ locale }: { locale: Locale }) {
   const { notes } = siteContent[locale];
-  const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' });
 
   return (
     <main className="information-page">
       <PageHeading locale={locale} page="patchNotes" />
       <ol className="content-panel note-list">
-        {patchNotes.map(({ slug, version, date, summary }) => (
+        {patchNotes.map(({ slug, title, summary }) => (
           <li key={slug}>
             <Link href={`${pageHref(locale, 'patchNotes')}/${slug}`}>
               <div>
-                <h2>{version}</h2>
+                <h2>{notes[title]}</h2>
                 <p>{notes[summary]}</p>
               </div>
-              <time dateTime={date}>{dateFormat.format(new Date(date))}</time>
               <span aria-hidden="true">→</span>
             </Link>
           </li>
