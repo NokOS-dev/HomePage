@@ -158,90 +158,109 @@ p {
   background: var(--panel);
 }
 
-.information-page > .content-panel,
-.patch-notes {
+.information-page > .content-panel {
   margin-block: 2rem 0;
 }
 
-.patch-notes {
-  display: grid;
-  gap: 1rem;
+.note-list {
   padding: 0;
   list-style: none;
 }
 
-.patch-notes h2 {
-  margin-block: 0 0.25rem;
-}
-
-.patch-notes time {
-  color: var(--muted);
-}
-
-.patch-notes ul {
-  margin-block-end: 0;
-  padding-inline-start: 1.25rem;
-  line-height: 1.6;
-}
-
-.mvp-history {
-  padding-block-end: 0.35rem;
-}
-
-.mvp-history header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.35rem 1rem;
-  margin-block-end: 1.25rem;
-}
-
-.mvp-history h3 {
-  margin: 0;
-  font-size: 1.35rem;
-}
-
-.mvp-history time {
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-.mvp-history details {
+.note-list li + li {
   border-block-start: 1px solid var(--line);
 }
 
-.mvp-history summary {
-  padding-block: 1.2rem;
-  cursor: pointer;
-  font-weight: 700;
-  line-height: 1.6;
-  word-break: keep-all;
+.note-list a {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  color: var(--ink);
+  text-decoration: none;
 }
 
-.mvp-history summary::marker {
+.note-list h2 {
+  margin: 0 0 0.35rem;
+  color: var(--green);
+}
+
+.note-list a:hover h2 {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.note-list span {
+  color: var(--orange-ink);
+  font-size: 1.5rem;
+}
+
+.note-list time,
+.note-detail time {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.note-detail {
+  max-inline-size: 56rem;
+}
+
+.note-detail a {
+  color: var(--green);
+  font-weight: 650;
+  text-underline-offset: 0.25em;
+}
+
+.note-detail h1 {
+  margin-block: 2rem 0.75rem;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+}
+
+.note-detail article > p {
+  margin-block-start: 1rem;
+  font-size: 1.15rem;
+}
+
+.note-detail section {
+  margin-block-start: 2rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.note-detail h2 {
+  margin: 0;
+  color: var(--green);
+  font-size: 1.35rem;
+}
+
+.note-detail ul {
+  padding-inline-start: 1.25rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.note-detail li::marker {
   color: var(--orange-ink);
 }
 
-.mvp-history summary span {
-  margin-inline: 0.4rem 1rem;
-  color: var(--green);
+.note-detail li + li {
+  margin-block-start: 0.85rem;
+}
+
+.note-detail li a {
+  font-size: 0.9rem;
   white-space: nowrap;
 }
 
-.mvp-history ul {
-  display: grid;
-  gap: 0.65rem;
-  margin-block: 0 1.35rem;
-  padding-inline-start: 1.5rem;
-  color: var(--muted);
-  line-height: 1.65;
-}
+@media (max-width: 40rem) {
+  .note-list a {
+    grid-template-columns: 1fr auto;
+  }
 
-.mvp-history a {
-  color: var(--green);
-  white-space: nowrap;
-  text-underline-offset: 0.2em;
+  .note-list span {
+    grid-area: 1 / 2 / 3;
+  }
 }
 
 .install-steps {

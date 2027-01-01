@@ -7,7 +7,9 @@ import { type Locale, pageHref, siteContent, sitePages } from './site-content';
 
 export function SiteNavigation({ locale }: { locale: Locale }) {
   const pathname = usePathname();
-  const currentPage = sitePages.find((page) => pageHref(locale, page) === pathname);
+  const notesPath = pageHref(locale, 'patchNotes');
+  const detailPath = pathname.startsWith(`${notesPath}/`) ? pathname.slice(notesPath.length) : '';
+  const currentPage = detailPath ? 'patchNotes' : sitePages.find((page) => pageHref(locale, page) === pathname);
   const alternateLocale = locale === 'ko' ? 'en' : 'ko';
   const { navigation, pages } = siteContent[locale];
 
@@ -29,7 +31,7 @@ export function SiteNavigation({ locale }: { locale: Locale }) {
       </div>
       <Link
         className="site-language"
-        href={pageHref(alternateLocale, currentPage ?? 'home')}
+        href={pageHref(alternateLocale, currentPage ?? 'home') + detailPath}
         hrefLang={alternateLocale}
         lang={alternateLocale}
       >
