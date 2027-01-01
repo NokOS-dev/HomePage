@@ -3,12 +3,17 @@ import { notFound, redirect } from 'next/navigation';
 import { type Locale, pageHref, siteContent } from './site-content';
 import { patchNotes } from './site-data';
 
+const retiredSlugs = ['v0.3', 'pr-203', 'pr-89'];
+
 export function noteParams() {
-  return [...patchNotes.map(({ pr }) => ({ slug: `pr-${pr}` })), { slug: 'v0.3' }];
+  return [
+    ...patchNotes.map(({ pr }) => ({ slug: `pr-${pr}` })),
+    ...retiredSlugs.map((slug) => ({ slug })),
+  ];
 }
 
 function getNote(locale: Locale, slug: string) {
-  if (slug === 'v0.3') redirect(pageHref(locale, 'patchNotes'));
+  if (retiredSlugs.includes(slug)) redirect(pageHref(locale, 'patchNotes'));
   const note = patchNotes.find((entry) => `pr-${entry.pr}` === slug);
   if (!note) notFound();
   return note;
