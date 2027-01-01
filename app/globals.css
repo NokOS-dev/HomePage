@@ -159,8 +159,7 @@ p {
 }
 
 .information-page > .content-panel,
-.patch-notes,
-.performance-metrics {
+.patch-notes {
   margin-block: 2rem 0;
 }
 
@@ -185,36 +184,41 @@ p {
   line-height: 1.6;
 }
 
-.performance-metrics {
+.install-steps {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: 1rem;
+  gap: 1.25rem;
+  margin-block: 0;
+  padding-inline-start: clamp(2.35rem, 5vw, 3rem);
 }
 
-.performance-metrics dt {
-  margin-block-end: 0.5rem;
-  color: var(--muted);
-}
-
-.performance-metrics dd {
-  margin: 0;
+.install-steps li::marker {
   color: var(--green);
-  font-size: 1.2rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  font-weight: 700;
 }
 
-.hardware-support-section {
+.install-steps h3 {
+  margin-block: 0 0.3rem;
+  font-size: 1rem;
+}
+
+.install-steps a {
+  display: inline-block;
+  margin-block-start: 0.2rem;
+  color: var(--green);
+  font-size: 0.9rem;
+}
+
+.information-section {
   margin-block-start: 2.5rem;
 }
 
-.hardware-support-section h2 {
+.information-section h2 {
   margin: 0 0 0.85rem;
   font-size: clamp(1.25rem, 3vw, 1.75rem);
   letter-spacing: -0.03em;
 }
 
-.hardware-support-table {
+.information-table {
   inline-size: 100%;
   overflow: hidden;
   border: 1px solid var(--line);
@@ -224,7 +228,7 @@ p {
   background: var(--panel);
 }
 
-.hardware-support-table :is(th, td) {
+.information-table :is(th, td) {
   padding: clamp(0.65rem, 2.3vw, 1.1rem);
   border-block-end: 1px solid var(--line);
   text-align: start;
@@ -232,32 +236,44 @@ p {
   overflow-wrap: anywhere;
 }
 
-.hardware-support-table thead {
+.information-table thead {
   background: var(--green-wash);
 }
 
-.hardware-support-table thead th:first-child {
+.information-table thead th:first-child {
   inline-size: 29%;
 }
 
-.hardware-support-table thead th:nth-child(2):not(:last-child) {
+.information-table thead th:nth-child(2):not(:last-child) {
   inline-size: 24%;
 }
 
-.hardware-support-table td {
+.information-table td {
   color: var(--muted);
 }
 
-.hardware-support-table tbody tr:last-child > * {
+.information-table tbody tr:last-child > * {
   border-block-end: 0;
 }
 
-.hardware-reference {
+.performance-comparison .information-table thead th:first-child {
+  inline-size: 44%;
+}
+
+.performance-comparison .information-table :is(td, thead th:nth-child(n + 2)) {
+  text-align: end;
+}
+
+.performance-comparison .information-table td {
+  font-variant-numeric: tabular-nums;
+}
+
+.information-note {
   margin-block-start: 0.75rem;
   font-size: 0.9rem;
 }
 
-.hardware-reference a {
+.information-note a {
   color: var(--green);
 }
 
