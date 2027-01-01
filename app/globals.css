@@ -262,13 +262,36 @@ p {
   overflow-wrap: anywhere;
 }
 
-.note-detail ul {
-  margin-block-start: 2rem;
-  padding-block-start: 1.5rem;
-  border-block-start: 1px solid var(--line);
-  padding-inline-start: 1.25rem;
-  line-height: 1.75;
+.note-detail h2 {
+  margin-block: 2rem 0.65rem;
+  color: var(--green);
+  font-size: clamp(1.2rem, 3vw, 1.45rem);
+  line-height: 1.4;
+  word-break: keep-all;
   overflow-wrap: anywhere;
+}
+
+.note-detail :is(p, ul) {
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.note-detail article > p:first-of-type {
+  margin-block-start: 1.5rem;
+  font-size: 1.1rem;
+}
+
+.note-detail ul {
+  padding-inline-start: 1.25rem;
+}
+
+.note-detail footer {
+  margin-block-start: 2rem;
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid var(--line);
 }
 
 .note-detail li::marker {
