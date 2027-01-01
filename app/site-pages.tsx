@@ -59,16 +59,13 @@ export function PatchNotesPage({ locale }: { locale: Locale }) {
     <main className="information-page">
       <PageHeading locale={locale} page="patchNotes" />
       {patchNotes.length > 0 && (
-        <ol className="patch-notes">
-          {patchNotes.map(({ version, releasedOn, changes }) => (
-            <li key={version} className="content-panel">
-              <h2>{version}</h2>
-              <time dateTime={releasedOn}>{dateFormat.format(new Date(releasedOn))}</time>
-              <ul>
-                {changes[locale].map((change) => (
-                  <li key={change}>{change}</li>
-                ))}
-              </ul>
+        <ol className="content-panel note-list">
+          {patchNotes.map(({ version, releasedOn }) => (
+            <li key={version}>
+              <Link href={`${pageHref(locale, 'patchNotes')}/${version}`}>
+                <time dateTime={releasedOn}>{dateFormat.format(new Date(releasedOn))}</time>
+                {version}
+              </Link>
             </li>
           ))}
         </ol>
@@ -82,22 +79,16 @@ export function PatchNotesPage({ locale }: { locale: Locale }) {
               {history.completed} · {dateFormat.format(new Date(mvpHistory.completedOn))}
             </time>
           </header>
-          {mvpHistory.phases.map(({ number, title, changes }) => (
-            <details key={number} open={number === 3}>
-              <summary>
-                <span>Phase {number}</span>
-                {history[title]}
-              </summary>
-              <ul>
-                {changes.map(({ text, pr }) => (
-                  <li key={pr}>
-                    {history[text]}{' '}
-                    <a href={`https://github.com/NokOS-dev/NokOS/pull/${pr}`}>PR #{pr}</a>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          ))}
+          <ol className="note-list">
+            {mvpHistory.phases.map(({ number, title }) => (
+              <li key={number}>
+                <Link href={`${pageHref(locale, 'patchNotes')}/phase-${number}`}>
+                  <span>Phase {number}</span>
+                  {history[title]}
+                </Link>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
     </main>
