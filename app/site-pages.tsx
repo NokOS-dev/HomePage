@@ -51,29 +51,32 @@ function PageHeading({ locale, page }: { locale: Locale; page: SitePage }) {
 }
 
 export function PatchNotesPage({ locale }: { locale: Locale }) {
+  const versions = Map.groupBy(patchNotes, (note) => note.version);
   const { notes } = siteContent[locale];
   const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'Asia/Seoul' });
 
   return (
     <main className="information-page">
       <PageHeading locale={locale} page="patchNotes" />
-      <ol className="content-panel note-list">
-        {patchNotes.map(({ pr, mergedAt, version }, index) => (
-          <li key={pr}>
-            <Link href={`${pageHref(locale, 'patchNotes')}/pr-${pr}`}>
-              <strong>PR #{pr}</strong>
-              <span>{notes[pr].title}</span>
-              <time dateTime={mergedAt}>{dateFormat.format(new Date(mergedAt))}</time>
-              <span aria-hidden="true">→</span>
-            </Link>
-            {version !== patchNotes[index + 1]?.version && (
-              <div className="version-divider">
-                <span aria-hidden="true">↑</span> {notes.included} {version}
-              </div>
-            )}
-          </li>
+      <div className="content-panel note-list">
+        {Array.from(versions, ([version, entries]) => (
+          <section key={version} aria-labelledby={`version-${version}`}>
+            <h2 className="version-divider" id={`version-${version}`}>{version}</h2>
+            <ol>
+              {entries.map(({ pr, mergedAt }) => (
+                <li key={pr}>
+                  <Link href={`${pageHref(locale, 'patchNotes')}/pr-${pr}`}>
+                    <strong>PR #{pr}</strong>
+                    <span>{notes[pr].title}</span>
+                    <time dateTime={mergedAt}>{dateFormat.format(new Date(mergedAt))}</time>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </section>
         ))}
-      </ol>
+      </div>
     </main>
   );
 }
