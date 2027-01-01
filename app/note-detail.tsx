@@ -1,70 +1,54 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { type Locale, pageHref, siteContent } from './site-content';
-import { mvpHistory, patchNotes } from './site-data';
+import { patchNotes } from './site-data';
 
 export function noteParams() {
-  return [
-    ...patchNotes.map(({ version }) => ({ slug: version })),
-    ...mvpHistory.phases.map(({ number }) => ({ slug: `phase-${number}` })),
-  ];
+  return patchNotes.map(({ slug }) => ({ slug }));
 }
 
-type Note = {
-  title: string;
-  context: string;
-  changes: { text: string; pr?: number }[];
-};
-
-function getNote(locale: Locale, slug: string): Note {
-  const { history } = siteContent[locale];
-  const phase = mvpHistory.phases.find(({ number }) => slug === `phase-${number}`);
-  if (phase) {
-    return {
-      title: history[phase.title],
-      context: `${mvpHistory.version} · Phase ${phase.number}`,
-      changes: phase.changes.map(({ text, pr }) => ({ text: history[text], pr })),
-    };
-  }
-
-  const release = patchNotes.find(({ version }) => version === slug);
-  if (!release) notFound();
-
-  return {
-    title: release.version,
-    context: new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' })
-      .format(new Date(release.releasedOn)),
-    changes: release.changes[locale].map((text) => ({ text })),
-  };
+function getNote(slug: string) {
+  const note = patchNotes.find((entry) => entry.slug === slug);
+  if (!note) notFound();
+  return note;
 }
 
 export function noteMetadata(locale: Locale, slug: string) {
-  const note = getNote(locale, slug);
+  const note = getNote(slug);
+  const { notes, pages } = siteContent[locale];
   return {
-    title: `${note.title} | ${siteContent[locale].pages.patchNotes.label} | NokOS`,
-    description: note.changes[0]?.text,
+    title: `${note.version} | ${pages.patchNotes.label} | NokOS`,
+    description: notes[note.summary],
   };
 }
 
 export function NoteDetail({ locale, slug }: { locale: Locale; slug: string }) {
-  const note = getNote(locale, slug);
+  const note = getNote(slug);
+  const { notes } = siteContent[locale];
+  const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' });
 
   return (
     <main className="information-page note-detail">
       <Link href={pageHref(locale, 'patchNotes')}>
-        <span aria-hidden="true">← </span>{siteContent[locale].history.back}
+        <span aria-hidden="true">← </span>{notes.back}
       </Link>
       <article>
-        <p>{note.context}</p>
-        <h1>{note.title}</h1>
-        <ul>
-          {note.changes.map(({ text, pr }) => (
-            <li key={text}>
-              {text}
-              {pr && <a href={`https://github.com/NokOS-dev/NokOS/pull/${pr}`}>PR #{pr}</a>}
-            </li>
-          ))}
-        </ul>
+        <h1>{note.version}</h1>
+        <time dateTime={note.date}>{dateFormat.format(new Date(note.date))}</time>
+        <p>{notes[note.summary]}</p>
+        {note.sections.map(({ title, changes }) => (
+          <section key={title}>
+            <h2>{notes[title]}</h2>
+            <ul>
+              {changes.map(({ text, pr }) => (
+                <li key={text}>
+                  {notes[text]}{' '}
+                  <a href={`https://github.com/NokOS-dev/NokOS/pull/${pr}`}>PR #{pr}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
       </article>
     </main>
   );
