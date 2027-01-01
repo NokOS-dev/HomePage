@@ -3,13 +3,9 @@ import type { Locale, siteContent } from './site-content';
 type NoteKey = keyof (typeof siteContent)['ko']['notes'];
 type PatchNote = {
   slug: string;
-  version: string;
-  date: string;
+  title: NoteKey;
   summary: NoteKey;
-  sections: {
-    title: NoteKey;
-    changes: { text: NoteKey; pr: number }[];
-  }[];
+  changes: { text: NoteKey; pr: number }[];
 };
 
 type PerformanceMetric = {
@@ -19,52 +15,58 @@ type PerformanceMetric = {
   talos: number;
 };
 
-// Newest first. The MVP date marks validation, before the first tagged release.
+export const mvpValidatedOn = '2026-12-30';
+
 export const patchNotes: readonly PatchNote[] = [
   {
-    slug: 'v0.3',
-    version: 'v0.3 MVP',
-    date: '2026-12-30',
-    summary: 'summary',
-    sections: [
-      {
-        title: 'worker',
-        changes: [{ text: 'join', pr: 112 }],
-      },
-      {
-        title: 'runtime',
-        changes: [
-          { text: 'containers', pr: 58 },
-          { text: 'debug', pr: 84 },
-          { text: 'limits', pr: 72 },
-          { text: 'logs', pr: 83 },
-          { text: 'recovery', pr: 79 },
-        ],
-      },
-      {
-        title: 'system',
-        changes: [
-          { text: 'disk', pr: 41 },
-          { text: 'state', pr: 39 },
-          { text: 'network', pr: 29 },
-          { text: 'api', pr: 25 },
-        ],
-      },
-      {
-        title: 'fixes',
-        changes: [
-          { text: 'ports', pr: 196 },
-          { text: 'resize', pr: 196 },
-          { text: 'exec', pr: 196 },
-        ],
-      },
-      {
-        title: 'tests',
-        changes: [
-          { text: 'apps', pr: 89 },
-          { text: 'conformance', pr: 196 },
-        ],
-      },
+    slug: 'kubernetes-worker',
+    title: 'worker',
+    summary: 'workerSummary',
+    changes: [
+      { text: 'join', pr: 112 },
+      { text: 'registration', pr: 203 },
+    ],
+  },
+  {
+    slug: 'container-runtime',
+    title: 'runtime',
+    summary: 'runtimeSummary',
+    changes: [
+      { text: 'containers', pr: 58 },
+      { text: 'debug', pr: 84 },
+      { text: 'limits', pr: 72 },
+      { text: 'logs', pr: 83 },
+      { text: 'recovery', pr: 79 },
+    ],
+  },
+  {
+    slug: 'node-management',
+    title: 'system',
+    summary: 'systemSummary',
+    changes: [
+      { text: 'disk', pr: 41 },
+      { text: 'state', pr: 39 },
+      { text: 'network', pr: 29 },
+      { text: 'api', pr: 25 },
+    ],
+  },
+  {
+    slug: 'bug-fixes',
+    title: 'fixes',
+    summary: 'fixesSummary',
+    changes: [
+      { text: 'ports', pr: 196 },
+      { text: 'resize', pr: 196 },
+      { text: 'exec', pr: 196 },
+    ],
+  },
+  {
+    slug: 'test-results',
+    title: 'tests',
+    summary: 'testsSummary',
+    changes: [
+      { text: 'apps', pr: 89 },
+      { text: 'conformance', pr: 196 },
     ],
   },
 ];
