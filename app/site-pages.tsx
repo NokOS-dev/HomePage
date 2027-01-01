@@ -1,19 +1,40 @@
+import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { type Locale, type SitePage, siteContent } from './site-content';
+import { type Locale, type SitePage, pageHref, siteContent } from './site-content';
 import {
   hardwareArchitectures,
   hardwareRequirements,
   hardwareSupport,
   hardwareVmExample,
   hardwareVmGuide,
+  mvpInstallGuides,
   patchNotes,
+  performanceBenchmark,
   performanceMetrics,
 } from './site-data';
 
-export function IntroPage({ locale, page }: { locale: Locale; page: 'home' | 'install' }) {
+export function InstallPage({ locale }: { locale: Locale }) {
+  const { install } = siteContent[locale];
+  const steps = ['build', 'boot', 'join'] as const;
+
   return (
     <main className="information-page">
-      <PageHeading locale={locale} page={page} />
+      <PageHeading locale={locale} page="install" />
+      <p className="information-note">{install.releaseStatus}</p>
+      <section className="information-section" aria-labelledby="install-steps">
+        <h2 id="install-steps">{install.title}</h2>
+        <ol className="content-panel install-steps">
+          {steps.map((step) => (
+            <li key={step}>
+              <h3>{install[step].title}</h3>
+              <p>{install[step].description}</p>
+              <a href={mvpInstallGuides[step]}>{install[step].link}</a>
+            </li>
+          ))}
+        </ol>
+        <p className="information-note">{install.cluster}</p>
+        <p className="information-note"><Link href={pageHref(locale, 'hardware')}>{install.hardwareLink}</Link></p>
+      </section>
     </main>
   );
 }
@@ -57,31 +78,39 @@ export function PatchNotesPage({ locale }: { locale: Locale }) {
 }
 
 export function PerformancePage({ locale }: { locale: Locale }) {
-  const { metrics, measurementPending } = siteContent[locale];
-  const numberFormat = new Intl.NumberFormat(locale);
+  const { metrics, performance } = siteContent[locale];
+  const numberFormat = new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
   return (
     <main className="information-page">
       <PageHeading locale={locale} page="performance" />
-      <dl className="performance-metrics">
-        {performanceMetrics.map(({ id, unit, value }) => (
-          <div key={id} className="content-panel">
-            <dt>{metrics[id]}</dt>
-            <dd>{value === null ? measurementPending : `${numberFormat.format(value)} ${unit}`}</dd>
-          </div>
-        ))}
-      </dl>
+      <section className="information-section performance-comparison" aria-labelledby="worker-benchmark">
+        <h2 id="worker-benchmark">{performance.title}</h2>
+        <InformationTable headingId="worker-benchmark" columns={[performance.metric, 'NokOS', performanceBenchmark.competitor]}>
+          {performanceMetrics.map(({ id, unit, nokos, talos }) => (
+            <tr key={id}>
+              <th scope="row">{metrics[id]}</th>
+              <td>{numberFormat.format(nokos)} {unit}</td>
+              <td>{numberFormat.format(talos)} {unit}</td>
+            </tr>
+          ))}
+        </InformationTable>
+        <p className="information-note">{performance.conditions}</p>
+        <p className="information-note">{performance.definitions}</p>
+        <p className="information-note">{performance.limitation}</p>
+        <p className="information-note"><a href={performanceBenchmark.source}>{performance.source}</a></p>
+      </section>
     </main>
   );
 }
 
-function HardwareTable({ headingId, columns, children }: {
+function InformationTable({ headingId, columns, children }: {
   headingId: string;
   columns: readonly string[];
   children: ReactNode;
 }) {
   return (
-    <table className="hardware-support-table" aria-labelledby={headingId}>
+    <table className="information-table" aria-labelledby={headingId}>
       <thead>
         <tr>
           {columns.map((column) => <th key={column} scope="col">{column}</th>)}
@@ -99,9 +128,9 @@ export function HardwarePage({ locale }: { locale: Locale }) {
     <main className="information-page">
       <PageHeading locale={locale} page="hardware" />
 
-      <section className="hardware-support-section" aria-labelledby="hardware-requirements">
+      <section className="information-section" aria-labelledby="hardware-requirements">
         <h2 id="hardware-requirements">{requirements.title}</h2>
-        <HardwareTable headingId="hardware-requirements" columns={requirements.columns}>
+        <InformationTable headingId="hardware-requirements" columns={requirements.columns}>
           {hardwareRequirements.map(({ id, minimum, recommended }) => (
             <tr key={id}>
               <th scope="row">{requirements.items[id]}</th>
@@ -109,12 +138,12 @@ export function HardwarePage({ locale }: { locale: Locale }) {
               <td>{recommended?.[locale] ?? requirements.unpublished}</td>
             </tr>
           ))}
-        </HardwareTable>
+        </InformationTable>
       </section>
 
-      <section className="hardware-support-section" aria-labelledby="hardware-architectures">
+      <section className="information-section" aria-labelledby="hardware-architectures">
         <h2 id="hardware-architectures">{architectures.title}</h2>
-        <HardwareTable headingId="hardware-architectures" columns={architectures.columns}>
+        <InformationTable headingId="hardware-architectures" columns={architectures.columns}>
           {hardwareArchitectures.map(({ id, bareMetal, vm }) => (
             <tr key={id}>
               <th scope="row"><code>{id}</code></th>
@@ -122,25 +151,25 @@ export function HardwarePage({ locale }: { locale: Locale }) {
               <td>{architectures.statuses[vm]}</td>
             </tr>
           ))}
-        </HardwareTable>
+        </InformationTable>
       </section>
 
-      <section className="hardware-support-section" aria-labelledby="hardware-vm-example">
+      <section className="information-section" aria-labelledby="hardware-vm-example">
         <h2 id="hardware-vm-example">{vmExample.title}</h2>
-        <HardwareTable headingId="hardware-vm-example" columns={vmExample.columns}>
+        <InformationTable headingId="hardware-vm-example" columns={vmExample.columns}>
           {hardwareVmExample.map(({ id, value }) => (
             <tr key={id}>
               <th scope="row">{vmExample.items[id]}</th>
-              <td>{value}</td>
+              <td>{typeof value === 'string' ? value : value[locale]}</td>
             </tr>
           ))}
-        </HardwareTable>
-        <p className="hardware-reference"><a href={hardwareVmGuide}>{vmExample.guide}</a></p>
+        </InformationTable>
+        <p className="information-note"><a href={hardwareVmGuide}>{vmExample.guide}</a></p>
       </section>
 
-      <section className="hardware-support-section" aria-labelledby="hardware-devices">
+      <section className="information-section" aria-labelledby="hardware-devices">
         <h2 id="hardware-devices">{devicesTitle}</h2>
-        <HardwareTable headingId="hardware-devices" columns={[columns.device, columns.status, columns.scope]}>
+        <InformationTable headingId="hardware-devices" columns={[columns.device, columns.status, columns.scope]}>
           {hardwareSupport.map(({ id, status, verifiedScope }) => (
             <tr key={id}>
               <th scope="row">{devices[id].label}</th>
@@ -148,7 +177,7 @@ export function HardwarePage({ locale }: { locale: Locale }) {
               <td>{verifiedScope?.[locale] ?? devices[id].scope}</td>
             </tr>
           ))}
-        </HardwareTable>
+        </InformationTable>
       </section>
     </main>
   );
