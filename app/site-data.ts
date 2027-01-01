@@ -9,17 +9,38 @@ type PatchNote = {
 type PerformanceMetric = {
   id: keyof (typeof siteContent)['ko']['metrics'];
   unit: string;
-  value: number | null;
+  nokos: number;
+  talos: number;
 };
 
 // List released versions from newest to oldest. Dates use YYYY-MM-DD.
 export const patchNotes: readonly PatchNote[] = [];
 
-// Use null until the measurement has been verified.
+export const mvpConformance = {
+  kubernetes: 'v1.37.4',
+  passed: 462,
+  total: 462,
+  source: 'https://github.com/NokOS-dev/NokOS/pull/196#issuecomment-8199805298',
+};
+
+const mvpGuide = 'https://github.com/NokOS-dev/NokOS/blob/d1668b628edaafb05f064480836a1a6eaf93516b/docs/guide.md';
+
+export const mvpInstallGuides = {
+  build: `${mvpGuide}#L50-L78`,
+  boot: `${mvpGuide}#L180-L218`,
+  join: `${mvpGuide}#L470-L498`,
+};
+
+export const performanceBenchmark = {
+  competitor: 'Talos v1.14.9',
+  source: 'https://github.com/NokOS-dev/NokOS/pull/204#issuecomment-8220924042',
+};
+
+// Median of ten measured runs per OS, excluding warm-up.
 export const performanceMetrics: readonly PerformanceMetric[] = [
-  { id: 'bootTime', unit: 's', value: null },
-  { id: 'idleMemory', unit: 'MiB', value: null },
-  { id: 'diskUsage', unit: 'GiB', value: null },
+  { id: 'workerReady', unit: 's', nokos: 87.5865, talos: 98.896 },
+  { id: 'idleWorkingSet', unit: 'MiB', nokos: 78.46, talos: 487.32 },
+  { id: 'loadedWorkingSet', unit: 'MiB', nokos: 149.98, talos: 1096.45 },
 ];
 
 type HardwareLabels = (typeof siteContent)['ko']['hardwareSupport'];
@@ -37,11 +58,11 @@ export const hardwareRequirements: readonly HardwareRequirement[] = [
 ];
 
 export const hardwareArchitectures = [
-  { id: 'x86_64', bareMetal: 'unverified', vm: 'qemuBootVerified' },
+  { id: 'x86_64', bareMetal: 'unverified', vm: 'qemuWorkerVerified' },
   { id: 'arm64', bareMetal: 'unverified', vm: 'unverified' },
 ] as const;
 
-export const hardwareVmGuide = 'https://github.com/NokOS-dev/NokOS/blob/844e7efffb5981aa279f052056e92340db56c54a/docs/guide.md#L178-L239';
+export const hardwareVmGuide = `${mvpGuide}#L180-L229`;
 
 export const hardwareVmExample = [
   { id: 'host', value: 'Linux (x86_64)' },
@@ -49,8 +70,10 @@ export const hardwareVmExample = [
   { id: 'firmware', value: 'UEFI (OVMF)' },
   { id: 'cpu', value: '2 vCPU' },
   { id: 'memory', value: '2 GiB' },
-  { id: 'disk', value: 'qcow2 overlay' },
-] as const satisfies readonly { id: keyof HardwareLabels['vmExample']['items']; value: string }[];
+  { id: 'disk', value: 'VirtIO Block (qcow2 overlay)' },
+  { id: 'network', value: 'VirtIO Net' },
+  { id: 'console', value: { ko: '시리얼 포트', en: 'Serial port' } },
+] satisfies readonly { id: keyof HardwareLabels['vmExample']['items']; value: string | Record<Locale, string> }[];
 
 type HardwareSupportEntry = { id: keyof HardwareLabels['devices'] } & (
   | { status: 'unverified'; verifiedScope?: never }
@@ -59,10 +82,10 @@ type HardwareSupportEntry = { id: keyof HardwareLabels['devices'] } & (
 
 export const hardwareSupport: readonly HardwareSupportEntry[] = [
   { id: 'processor', status: 'unverified' },
-  { id: 'boot', status: 'unverified' },
-  { id: 'storage', status: 'unverified' },
+  { id: 'boot', status: 'vmVerified', verifiedScope: { ko: 'x86_64 QEMU/KVM에서 UEFI (OVMF) 부팅', en: 'UEFI (OVMF) boot on x86_64 QEMU/KVM' } },
+  { id: 'storage', status: 'vmVerified', verifiedScope: { ko: 'VirtIO Block에 연결한 디스크 이미지로 부팅', en: 'Booted a disk image attached via VirtIO Block' } },
   { id: 'graphics', status: 'unverified' },
-  { id: 'network', status: 'unverified' },
+  { id: 'network', status: 'vmVerified', verifiedScope: { ko: 'VirtIO Net으로 연결한 워커의 클러스터 통신', en: 'Worker cluster networking over VirtIO Net' } },
   { id: 'audio', status: 'unverified' },
   { id: 'input', status: 'unverified' },
 ];
