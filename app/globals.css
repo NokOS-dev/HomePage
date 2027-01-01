@@ -163,6 +163,7 @@ p {
 }
 
 .note-list {
+  --note-inset: clamp(1rem, 3vw, 2rem);
   overflow: hidden;
   padding: 0;
   list-style: none;
@@ -177,7 +178,7 @@ p {
   grid-template-columns: 5rem 1fr auto auto;
   align-items: center;
   gap: 0.35rem 1.25rem;
-  padding: 1.35rem clamp(1rem, 3vw, 2rem);
+  padding: 1.35rem var(--note-inset);
   color: var(--ink);
   font-weight: 600;
   line-height: 1.5;
@@ -202,18 +203,16 @@ p {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding-block: 0.65rem;
-  background: var(--green-wash);
-  color: var(--green);
-  font-size: 0.9rem;
-  font-weight: 700;
+  padding: 0.65rem var(--note-inset);
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 500;
 }
 
-.version-divider::before,
 .version-divider::after {
   content: '';
   flex: 1;
-  border-block-start: 1px solid currentColor;
+  border-block-start: 1px solid var(--line);
 }
 
 .note-list time,
