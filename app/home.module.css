@@ -66,6 +66,17 @@
   margin-block-start: 1.8rem;
 }
 
+.heroCopy .heroEvidence {
+  margin-block-start: 0.65rem;
+  font-size: 0.875rem;
+}
+
+.heroEvidence a {
+  color: var(--green);
+  font-weight: 650;
+  text-underline-offset: 0.2em;
+}
+
 .primaryLink,
 .secondaryLink,
 .previewLink {
